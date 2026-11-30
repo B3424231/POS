@@ -1,0 +1,240 @@
+<div class="view-panel" id="view-dashboard">
+  <header class="dashboard-header">
+    <h2>Dashboard</h2>
+    <button class="white-action-btn" id="dashboard-refresh-btn">
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+        <path d="M23 4v6h-6m-9.97 2.91a9 9 0 1 1 2.22 5.09"></path>
+      </svg>
+      Refresh
+    </button>
+  </header>
+  <!-- Stat Cards Row -->
+  <section aria-label="Quick metrics" class="stats-row">
+    <!-- Card 1 -->
+    <div class="stat-card stat-card--blue">
+      <div class="stat-card__body">
+        <div class="stat-card__icon">
+          <span>₱</span>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__title">Total Sales Today</span>
+          <span class="stat-card__value">₱ 0.00</span>
+          <span class="stat-card__delta stat-card__delta--up">
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <path d="m18 15-6-6-6 6"></path>
+            </svg>
+            0.0% vs yesterday
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="stat-card stat-card--green">
+      <div class="stat-card__body">
+        <div class="stat-card__icon">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path
+              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+            </path>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__title">Total Products</span>
+          <span class="stat-card__value">0</span>
+          <span class="stat-card__muted">All products in catalog</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="stat-card stat-card--orange">
+      <div class="stat-card__body">
+        <div class="stat-card__icon">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path d="m10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+            </path>
+            <line x1="12" x2="12" y1="9" y2="13"></line>
+            <line x1="12" x2="12.01" y1="17" y2="17"></line>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__title">Low Stock Items</span>
+          <span class="stat-card__value">0</span>
+          <span class="stat-card__muted">Need reordering soon</span>
+        </div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="stat-card stat-card--purple">
+      <div class="stat-card__body">
+        <div class="stat-card__icon">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="12" x2="12" y1="1" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__title">Total Stock Value</span>
+          <span class="stat-card__value">₱ 0.00</span>
+          <span class="stat-card__muted">Total inventory value</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Middle Row Layout (Grid-2) -->
+  <div class="dashboard-row dashboard-row--middle">
+    <!-- Left: Sales Summary SVG Bar Chart -->
+    <div class="panel sales-summary-panel">
+      <div class="panel-header">
+        <h3 id="sales-summary-title">Sales Summary (Today)</h3>
+        <div class="panel-action">
+          <select id="sales-summary-period" class="rep-select">
+            <option value="day" selected>Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+          </select>
+        </div>
+      </div>
+      <div class="panel-body panel-body--chart">
+        <div class="sales-chart-wrapper">
+          <!-- SVG Chart (dynamically rendered) -->
+          <svg class="sales-chart-svg" height="100%" viewbox="0 0 600 220" width="100%">
+          </svg>
+        </div>
+      </div>
+    </div>
+    <!-- Right: Low Stock Items Table -->
+    <div class="panel low-stock-panel">
+      <div class="panel-header">
+        <h3>Low Stock Items</h3>
+      </div>
+      <div class="panel-body">
+        <table class="grid-table">
+          <thead>
+            <tr>
+              <th style="width: 30px;">#</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Stock</th>
+              <th>Unit</th>
+              <th style="text-align: right;">Reorder Level</th>
+            </tr>
+          </thead>
+          <tbody id="low-stock-list">
+            <!-- Loaded dynamically -->
+          </tbody>
+        </table>
+        <div class="table-footer">
+          <span>Showing 0 entries</span>
+          <div class="pagination" id="dashboard-low-stock-pagination">
+            <button class="page-btn" disabled="">&lt;</button>
+            <button class="page-btn page-btn--active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Bottom Row Layout (Grid-3) -->
+  <div class="dashboard-row dashboard-row--bottom">
+    <!-- Col 1: Recent Transactions Table -->
+    <div class="panel transactions-panel">
+      <div class="panel-header">
+        <h3>Recent Transactions</h3>
+      </div>
+      <div class="panel-body">
+        <div class="grid-table-container">
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th style="width: 25px;">#</th>
+                <th>Transaction No.</th>
+                <th>Type</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th style="width: 70px; text-align: center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-recent-transactions">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span>Showing 0 entries</span>
+          <div class="pagination" id="dashboard-transactions-pagination">
+            <button class="page-btn" disabled="">&lt;</button>
+            <button class="page-btn page-btn--active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn">&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Col 2: Stock Status Overview Chart -->
+    <div class="panel stock-status-panel">
+      <div class="panel-header">
+        <h3>Stock Status Overview</h3>
+      </div>
+      <div class="panel-body panel-body--donut">
+        <div class="donut-chart-container">
+          <svg height="100%" viewbox="0 0 160 160" width="100%">
+            <!-- Gray background track -->
+            <circle cx="80" cy="80" fill="none" r="60" stroke="#f1f5f9" stroke-width="15"></circle>
+            <!-- Segment 1: In Stock (82.0%) -->
+            <!-- dasharray circumference 2*pi*60 = 377px -->
+            <!-- size: 0.820 * 377 = 309.1, offset: 0 -->
+            <circle cx="80" cy="80" fill="none" r="60" stroke="#10b981" stroke-dasharray="309.1 377"
+              stroke-dashoffset="0" stroke-linecap="round" stroke-width="15" transform="rotate(-90 80 80)">
+            </circle>
+            <!-- Segment 2: Low Stock (6.3%) -->
+            <!-- size: 0.063 * 377 = 23.8, offset: -309.1 -->
+            <circle cx="80" cy="80" fill="none" r="60" stroke="#f59e0b" stroke-dasharray="23.8 377"
+              stroke-dashoffset="-309.1" stroke-linecap="round" stroke-width="15" transform="rotate(-90 80 80)">
+            </circle>
+            <!-- Segment 3: Out of Stock (11.7%) -->
+            <!-- size: 0.117 * 377 = 44.1, offset: -332.9 -->
+            <circle cx="80" cy="80" fill="none" r="60" stroke="#ef4444" stroke-dasharray="44.1 377"
+              stroke-dashoffset="-332.9" stroke-linecap="round" stroke-width="15" transform="rotate(-90 80 80)">
+            </circle>
+            <!-- Inner Text label -->
+            <text fill="#94a3b8" font-size="8.5" font-weight="700" style="letter-spacing: 0.8px;" text-anchor="middle"
+              x="80" y="68">TOTAL</text>
+            <text fill="#0f172a" font-size="19" font-weight="800" text-anchor="middle" x="80" y="91">0</text>
+            <text fill="#94a3b8" font-size="8.5" font-weight="700" style="letter-spacing: 0.8px;" text-anchor="middle"
+              x="80" y="104">ITEMS</text>
+          </svg>
+        </div>
+        <!-- Legend list -->
+        <ul class="donut-legend">
+          <li><span class="legend-dot legend-dot--green"></span> In Stock <strong class="val">0
+              (0.0%)</strong></li>
+          <li><span class="legend-dot legend-dot--orange"></span> Low Stock <strong class="val">0
+              (0.0%)</strong></li>
+          <li><span class="legend-dot legend-dot--red"></span> Out of Stock <strong class="val">0
+              (0.0%)</strong></li>
+        </ul>
+        <div class="donut-footer">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="stock-last-updated">Last Updated: May 22, 2024 02:00 PM</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="panel activity-panel">
+    <div class="panel-header">
+      <h3>Recent Activity</h3>
+    </div>
+    <div class="panel-body activity-list" id="recent-activity-list">
+      <!-- Dynamically populated -->
+    </div>
+  </div>
+</div>

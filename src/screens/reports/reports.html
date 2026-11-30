@@ -1,0 +1,213 @@
+<div class="view-panel hidden" id="view-reports">
+  <div class="rep-workspace">
+    <header class="dashboard-header rep-page-header">
+      <div>
+        <div class="rep-heading-row">
+          <h2>Business Reports</h2>
+          <span class="rep-live-dot">Live</span>
+        </div>
+        <p class="rep-page-subtitle">Sales, profitability, inventory, purchasing, receivables, payables, and expenses in one place.</p>
+      </div>
+      <div class="rep-generated-badge" id="rep-generated-badge">Loading current data...</div>
+    </header>
+
+    <section class="rep-control-bar" aria-label="Report controls">
+      <div class="rep-control-summary">
+        <span class="rep-control-kicker">Reporting period</span>
+        <strong id="rep-range-summary">Loading report range...</strong>
+      </div>
+
+      <div class="rep-quick-ranges" aria-label="Quick date ranges">
+        <button class="rep-range-btn" data-rep-range="today" type="button">Today</button>
+        <button class="rep-range-btn" data-rep-range="week" type="button">This Week</button>
+        <button class="rep-range-btn rep-range-btn--active" data-rep-range="month" type="button">This Month</button>
+        <button class="rep-range-btn" data-rep-range="year" type="button">This Year</button>
+        <button class="rep-range-btn" data-rep-range="all" type="button">All Time</button>
+      </div>
+
+      <label class="rep-control-field rep-custom-range">
+        <span class="rep-control-label">Custom range</span>
+        <span class="rep-date-range-wrap">
+          <span class="rep-input-wrap rep-date-input"><input id="rep-start-date" aria-label="Report start date" type="date" /></span>
+          <span class="rep-range-separator">to</span>
+          <span class="rep-input-wrap rep-date-input"><input id="rep-end-date" aria-label="Report end date" type="date" /></span>
+        </span>
+      </label>
+
+      <div class="rep-action-btns">
+        <button class="rep-btn rep-btn--refresh" id="rep-refresh-btn" type="button" title="Refresh report data">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6v5h-5"></path><path d="M4 18v-5h5"></path><path d="M18.5 9A7 7 0 0 0 6 6.5L4 9"></path><path d="M5.5 15A7 7 0 0 0 18 17.5l2-2.5"></path></svg>
+          Refresh
+        </button>
+        <button class="rep-btn rep-btn--pdf" id="rep-pdf-btn" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+          PDF
+        </button>
+        <button class="rep-btn rep-btn--excel" id="rep-excel-btn" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="m8 13 3 3 5-6"></path></svg>
+          Excel
+        </button>
+      </div>
+    </section>
+
+    <section class="rep-kpi-grid" aria-label="Financial summary">
+      <article class="rep-kpi-card rep-kpi-card--sales">
+        <span class="rep-kpi-label">Gross Sales</span>
+        <strong class="rep-kpi-value" id="rep-total-sales">₱ 0.00</strong>
+        <span class="rep-stat-trend trend-neutral" id="rep-sales-trend">No prior-period change</span>
+        <span class="rep-kpi-foot"><b id="rep-total-transactions">0</b> transactions</span>
+      </article>
+      <article class="rep-kpi-card rep-kpi-card--profit">
+        <span class="rep-kpi-label">Estimated Gross Profit</span>
+        <strong class="rep-kpi-value" id="rep-gross-profit">₱ 0.00</strong>
+        <span class="rep-kpi-detail" id="rep-gross-margin">0.0% gross margin</span>
+        <span class="rep-kpi-foot">Sales less estimated item cost</span>
+      </article>
+      <article class="rep-kpi-card rep-kpi-card--expense">
+        <span class="rep-kpi-label">Operating Expenses</span>
+        <strong class="rep-kpi-value" id="rep-expenses-total">₱ 0.00</strong>
+        <span class="rep-kpi-detail" id="rep-expenses-count">0 recorded expenses</span>
+        <span class="rep-kpi-foot">Within the selected period</span>
+      </article>
+      <article class="rep-kpi-card rep-kpi-card--net">
+        <span class="rep-kpi-label">Estimated Net Profit</span>
+        <strong class="rep-kpi-value" id="rep-net-profit">₱ 0.00</strong>
+        <span class="rep-kpi-detail" id="rep-net-margin">0.0% net margin</span>
+        <span class="rep-kpi-foot">Gross profit less expenses</span>
+      </article>
+      <article class="rep-kpi-card rep-kpi-card--ar">
+        <span class="rep-kpi-label">Accounts Receivable</span>
+        <strong class="rep-kpi-value" id="rep-ar-outstanding">₱ 0.00</strong>
+        <span class="rep-kpi-detail rep-kpi-detail--danger" id="rep-ar-overdue">₱ 0.00 overdue</span>
+        <span class="rep-kpi-foot">Open balances from sales in range</span>
+      </article>
+      <article class="rep-kpi-card rep-kpi-card--ap">
+        <span class="rep-kpi-label">Accounts Payable</span>
+        <strong class="rep-kpi-value" id="rep-ap-outstanding">₱ 0.00</strong>
+        <span class="rep-kpi-detail rep-kpi-detail--danger" id="rep-ap-overdue">₱ 0.00 overdue</span>
+        <span class="rep-kpi-foot">Open supplier balances in range</span>
+      </article>
+    </section>
+
+    <section class="rep-health-strip" aria-label="Operational snapshot">
+      <div><span>Purchases</span><strong id="rep-purchases-total">₱ 0.00</strong><small>Net purchases in period</small></div>
+      <div><span>Inventory at Cost</span><strong id="rep-inventory-cost">₱ 0.00</strong><small id="rep-inventory-date">Current stock position</small></div>
+      <div><span>Low Stock</span><strong id="rep-low-stock-count">0</strong><small id="rep-out-stock-count">0 out of stock</small></div>
+      <div><span>Units on Hand</span><strong id="rep-units-on-hand">0</strong><small id="rep-inventory-retail">₱ 0.00 retail value</small></div>
+    </section>
+
+    <div class="rep-section-toolbar">
+      <nav class="rep-tabs" aria-label="Report sections">
+        <button class="rep-tab rep-tab--active" data-report-section="overview" type="button">Overview</button>
+        <button class="rep-tab" data-report-section="sales" type="button">Sales</button>
+        <button class="rep-tab" data-report-section="inventory" type="button">Inventory &amp; Purchases</button>
+        <button class="rep-tab" data-report-section="receivables" type="button">Receivables</button>
+        <button class="rep-tab" data-report-section="payables" type="button">Payables</button>
+        <button class="rep-tab" data-report-section="expenses" type="button">Expenses</button>
+      </nav>
+      <label class="rep-search-wrap">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+        <input id="rep-record-search" placeholder="Search visible report..." type="search" />
+      </label>
+    </div>
+
+    <section class="rep-section-panel" data-report-panel="overview">
+      <div class="rep-charts-grid">
+        <article class="rep-chart-card panel">
+          <div class="rep-chart-header">
+            <div><h3>Sales Trend (Daily)</h3><p>Gross sales for the selected period</p></div>
+            <div class="rep-chart-select-wrap">
+              <select id="rep-trend-period" aria-label="Sales trend grouping"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+              <svg aria-hidden="true" class="select-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </div>
+          <div class="rep-chart-body" id="rep-trend-chart-container"></div>
+        </article>
+        <article class="rep-chart-card panel">
+          <div class="rep-chart-header">
+            <div><h3>Sales by Category</h3><p>Product-category contribution</p></div>
+            <div class="rep-chart-select-wrap">
+              <select id="rep-cat-period" aria-label="Category chart period"><option value="period">Selected Period</option><option value="today">Today</option><option value="30days">Last 30 Days</option><option value="ytd">Year to Date</option></select>
+              <svg aria-hidden="true" class="select-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </div>
+          <div class="rep-chart-body rep-donut-layout"><div class="rep-donut-chart-container" id="rep-donut-chart-container"></div><div class="rep-donut-legend" id="rep-donut-legend"></div></div>
+        </article>
+      </div>
+
+      <div class="rep-insights-grid">
+        <article class="rep-insight-card">
+          <div class="rep-insight-head"><h3>Average Order Value</h3><span class="rep-insight-badge" id="rep-aov-badge">0 orders</span></div>
+          <p class="rep-insight-value" id="rep-aov-value">₱ 0.00</p><p class="rep-insight-sub" id="rep-aov-sub">Across the selected range.</p>
+        </article>
+        <article class="rep-insight-card">
+          <div class="rep-insight-head"><h3>Best Selling Product</h3><span class="rep-insight-badge">By sales</span></div>
+          <p class="rep-insight-value rep-insight-value--compact" id="rep-best-product">-</p><p class="rep-insight-sub" id="rep-best-product-details">No sales yet</p>
+        </article>
+        <article class="rep-insight-card">
+          <div class="rep-insight-head"><h3>Peak Sales Day</h3><span class="rep-insight-badge" id="rep-peak-day-badge">No activity</span></div>
+          <p class="rep-insight-value rep-insight-value--compact" id="rep-peak-day-value">-</p><p class="rep-insight-sub" id="rep-peak-day-sub">Highest sales day in this report.</p>
+        </article>
+        <article class="rep-insight-card rep-insight-card--payment">
+          <div class="rep-insight-head"><h3>Payment Methods</h3><span class="rep-insight-badge" id="rep-payment-total">0 methods</span></div>
+          <div class="rep-payment-list" id="rep-payment-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="rep-section-panel" data-report-panel="sales" hidden>
+      <article class="rep-table-card panel">
+        <div class="panel-header rep-table-header"><div class="rep-table-header-copy"><h3>Sales Transactions</h3><p>Completed POS and manually entered sales in the selected period.</p></div><span class="rep-movement-summary" id="rep-sales-summary">0 transactions</span></div>
+        <div class="rep-table-scroll"><table class="grid-table rep-table"><thead><tr><th>#</th><th>Invoice No.</th><th>Customer</th><th>Payment Method</th><th class="rep-align-center">Items</th><th class="rep-align-right">Total Amount</th><th>Date &amp; Time</th><th class="rep-align-center">Action</th></tr></thead><tbody id="rep-table-body"></tbody></table></div>
+        <div class="table-footer"><span id="rep-entries-info">Showing 0 entries</span><div class="pagination" id="rep-pagination"></div></div>
+      </article>
+    </section>
+
+    <section class="rep-section-panel" data-report-panel="inventory" hidden>
+      <div class="rep-two-column-grid">
+        <article class="rep-table-card panel">
+          <div class="panel-header rep-table-header"><div class="rep-table-header-copy"><h3>Inventory Attention List</h3><p>Products at or below their reorder level.</p></div><span class="rep-movement-summary" id="rep-stock-summary">0 items need attention</span></div>
+          <div class="rep-table-scroll rep-table-scroll--compact"><table class="grid-table rep-table rep-table--compact"><thead><tr><th>Product</th><th>Category</th><th class="rep-align-right">Stock</th><th class="rep-align-right">Reorder At</th><th>Status</th></tr></thead><tbody id="rep-low-stock-table-body"></tbody></table></div>
+        </article>
+        <article class="rep-inventory-value-card panel">
+          <div><span>Current Retail Value</span><strong id="rep-inventory-val">₱ 0.00</strong></div>
+          <div><span>Current Cost Value</span><strong id="rep-inventory-cost-detail">₱ 0.00</strong></div>
+          <div><span>Potential Gross Margin</span><strong id="rep-inventory-margin">₱ 0.00</strong></div>
+          <p>Inventory values are current snapshots and are not limited by the report dates.</p>
+        </article>
+      </div>
+      <article class="rep-table-card panel rep-panel-gap">
+        <div class="panel-header rep-table-header"><div class="rep-table-header-copy"><h3>Receiving Inventory Movements</h3><p>Receiving entries, updates, and voids recorded in the selected period.</p></div><span class="rep-movement-summary" id="rep-receiving-summary">0 movements</span></div>
+        <div class="rep-table-scroll"><table class="grid-table rep-table"><thead><tr><th>#</th><th>Date &amp; Time</th><th>Movement</th><th>Receiving No.</th><th>Supplier</th><th>Details</th><th class="rep-align-right">Amount</th><th class="rep-align-right">Balance</th><th>Status</th></tr></thead><tbody id="rep-purchases-table-body"></tbody></table></div>
+        <div class="table-footer"><span id="rep-purchases-entries-info">Showing 0 entries</span><div class="pagination" id="rep-purchases-pagination"></div></div>
+      </article>
+    </section>
+
+    <section class="rep-section-panel" data-report-panel="receivables" hidden>
+      <div class="rep-ledger-summary"><div><span>Credit Activity</span><strong id="rep-ar-credit-total">₱ 0.00</strong></div><div><span>Collections</span><strong id="rep-ar-collections-total">₱ 0.00</strong></div><div><span>Open Balance</span><strong id="rep-ar-open-total">₱ 0.00</strong></div><div><span>Overdue Accounts</span><strong id="rep-ar-overdue-count">0</strong></div></div>
+      <article class="rep-table-card panel">
+        <div class="panel-header rep-table-header"><div class="rep-table-header-copy"><h3>Accounts Receivable Movements</h3><p>Credit sales, reopened balances, and customer collections.</p></div><span class="rep-movement-summary" id="rep-ar-summary">0 movements</span></div>
+        <div class="rep-table-scroll"><table class="grid-table rep-table"><thead><tr><th>#</th><th>Date &amp; Time</th><th>Movement</th><th>Invoice No.</th><th>Customer</th><th>Method</th><th class="rep-align-right">Amount</th><th class="rep-align-right">Balance</th><th class="rep-align-center">Status</th></tr></thead><tbody id="rep-ar-table-body"></tbody></table></div>
+        <div class="table-footer"><span id="rep-ar-entries-info">Showing 0 entries</span><div class="pagination" id="rep-ar-pagination"></div></div>
+      </article>
+    </section>
+
+    <section class="rep-section-panel" data-report-panel="payables" hidden>
+      <div class="rep-ledger-summary"><div><span>Payables Created</span><strong id="rep-ap-created-total">₱ 0.00</strong></div><div><span>Supplier Payments</span><strong id="rep-ap-payments-total">₱ 0.00</strong></div><div><span>Open Balance</span><strong id="rep-ap-open-total">₱ 0.00</strong></div><div><span>Overdue Purchases</span><strong id="rep-ap-overdue-count">0</strong></div></div>
+      <article class="rep-table-card panel">
+        <div class="panel-header rep-table-header"><div class="rep-table-header-copy"><h3>Accounts Payable Movements</h3><p>Supplier balances created, adjusted, voided, and paid.</p></div><span class="rep-movement-summary" id="rep-ap-summary">0 movements</span></div>
+        <div class="rep-table-scroll"><table class="grid-table rep-table"><thead><tr><th>#</th><th>Date &amp; Time</th><th>Movement</th><th>Reference</th><th>Receiving No.</th><th>Payee</th><th>Payment Method</th><th class="rep-align-right">Amount</th><th class="rep-align-right">Balance</th><th>Status</th></tr></thead><tbody id="rep-ap-table-body"></tbody></table></div>
+        <div class="table-footer"><span id="rep-ap-entries-info">Showing 0 entries</span><div class="pagination" id="rep-ap-pagination"></div></div>
+      </article>
+    </section>
+
+    <section class="rep-section-panel" data-report-panel="expenses" hidden>
+      <div class="rep-ledger-summary"><div><span>Total Expenses</span><strong id="rep-expense-ledger-total">₱ 0.00</strong></div><div><span>Entries</span><strong id="rep-expense-ledger-count">0</strong></div><div><span>Top Category</span><strong id="rep-expense-top-category">-</strong></div><div><span>Largest Expense</span><strong id="rep-expense-largest">₱ 0.00</strong></div></div>
+      <article class="rep-table-card panel">
+        <div class="panel-header rep-table-header"><div class="rep-table-header-copy"><h3>Operating Expenses</h3><p>Expense records included in the selected report period.</p></div><span class="rep-movement-summary" id="rep-expenses-summary">0 expenses</span></div>
+        <div class="rep-table-scroll"><table class="grid-table rep-table"><thead><tr><th>#</th><th>Date</th><th>Category</th><th>Description</th><th>Payment Method</th><th>Reference</th><th>Status</th><th class="rep-align-right">Amount</th></tr></thead><tbody id="rep-expenses-table-body"></tbody></table></div>
+        <div class="table-footer"><span id="rep-expenses-entries-info">Showing 0 entries</span><div class="pagination" id="rep-expenses-pagination"></div></div>
+      </article>
+    </section>
+  </div>
+</div>

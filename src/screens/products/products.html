@@ -1,0 +1,60 @@
+<div class="view-panel hidden" id="view-products">
+          <header class="dashboard-header">
+            <h2>Products</h2>
+          </header>
+          <div class="products-controls">
+            <button class="add-product-btn" id="add-product-btn">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <line x1="12" x2="12" y1="5" y2="19"></line>
+                <line x1="5" x2="19" y1="12" y2="12"></line>
+              </svg>
+              Add Product
+            </button>
+            <div class="products-search-wrap">
+              <svg aria-hidden="true" class="search-icon" viewbox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+              </svg>
+              <input id="products-search" placeholder="Search by product name, barcode..." type="text" />
+            </div>
+            <div class="products-select-wrap">
+              <select id="products-category-filter">
+                <option value="" selected>All Categories</option>
+              </select>
+              <svg aria-hidden="true" class="select-chevron" viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+            <button class="white-action-btn" id="products-refresh-btn">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M23 4v6h-6m-9.97 2.91a9 9 0 1 1 2.22 5.09"></path>
+              </svg>
+              Refresh
+            </button>
+          </div>
+          <div class="products-table-wrap panel">
+            <div class="products-table-scroll">
+              <table class="products-table">
+                <thead>
+                  <tr>
+                    <th style="width: 130px;">Product Code</th>
+                    <th>Product</th>
+                    <th>Barcode</th>
+                    <th>Category</th>
+                    <th>Unit</th>
+                    <th>Price</th>
+                    <th>Wholesale Price</th>
+                    <th>Est. Profit</th>
+                    <th>Stock</th>
+                    <th style="width: 100px; text-align: center;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="products-list-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="products-entries-info">Showing 0 entries</span>
+              <div class="pagination" id="products-pagination"></div>
+            </div>
+          </div>
+        </div>

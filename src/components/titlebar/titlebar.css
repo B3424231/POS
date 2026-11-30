@@ -1,0 +1,176 @@
+/* Frameless App Shell & Titlebar */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  border: 1px solid #0f172a; /* Subtle window border */
+}
+
+.titlebar {
+  height: 40px;
+  background-color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  color: #ffffff;
+  -webkit-app-region: drag;
+  z-index: 1000;
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.brand-mini__icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.brand-mini p {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.brand-mini span {
+  font-size: 8px;
+  font-weight: 500;
+  color: #a3c2f7;
+  letter-spacing: 0.2px;
+}
+
+.titlebar-actions {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.window-controls {
+  display: flex;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.window-controls button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  width: 44px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.window-controls button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.window-controls button[data-window-control="close"]:hover {
+  background-color: #e81123;
+}
+
+.window-controls button svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* Titlebar Extensions */
+.titlebar .hamburger-menu {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.titlebar .hamburger-menu:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.titlebar .hamburger-menu svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.titlebar .user-badge {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.06);
+  padding: 5px 12px;
+  margin-right: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.titlebar .user-badge:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.titlebar .user-badge.open {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.titlebar .user-badge svg:first-of-type {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+}
+
+.titlebar .user-badge__name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.titlebar .user-badge__chevron {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 2.2;
+}
+
+/* Toggle displays when logged in */
+.titlebar.in-app .hamburger-menu {
+  display: flex;
+}
+
+.titlebar.in-app .user-badge {
+  display: flex;
+}

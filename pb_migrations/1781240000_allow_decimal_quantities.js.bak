@@ -1,0 +1,73 @@
+migrate((app) => {
+  // Update products collection to allow decimal stock and reorder level
+  const productsCol = app.findCollectionByNameOrId('products');
+  if (productsCol) {
+    const fields = productsCol.schema || productsCol.fields || [];
+    const stockField = fields.find(f => f.name === 'stock');
+    if (stockField) {
+      stockField.options = { ...stockField.options, onlyInt: false };
+    }
+    const reorderLevelField = fields.find(f => f.name === 'reorderLevel');
+    if (reorderLevelField) {
+      reorderLevelField.options = { ...reorderLevelField.options, onlyInt: false };
+    }
+    app.save(productsCol);
+  }
+
+  // Update stock_movements collection to allow decimal quantities
+  const stockMovementsCol = app.findCollectionByNameOrId('stock_movements');
+  if (stockMovementsCol) {
+    const fields = stockMovementsCol.schema || stockMovementsCol.fields || [];
+    const qtyField = fields.find(f => f.name === 'qty');
+    if (qtyField) {
+      qtyField.options = { ...qtyField.options, onlyInt: false };
+    }
+    app.save(stockMovementsCol);
+  }
+
+  // Update transaction_items collection to allow decimal quantities
+  const transactionItemsCol = app.findCollectionByNameOrId('transaction_items');
+  if (transactionItemsCol) {
+    const fields = transactionItemsCol.schema || transactionItemsCol.fields || [];
+    const qtyField = fields.find(f => f.name === 'qty');
+    if (qtyField) {
+      qtyField.options = { ...qtyField.options, onlyInt: false };
+    }
+    app.save(transactionItemsCol);
+  }
+}, (app) => {
+  // Rollback: Make fields integer only again (though we probably don't want this)
+  const productsCol = app.findCollectionByNameOrId('products');
+  if (productsCol) {
+    const fields = productsCol.schema || productsCol.fields || [];
+    const stockField = fields.find(f => f.name === 'stock');
+    if (stockField) {
+      stockField.options = { ...stockField.options, onlyInt: true };
+    }
+    const reorderLevelField = fields.find(f => f.name === 'reorderLevel');
+    if (reorderLevelField) {
+      reorderLevelField.options = { ...reorderLevelField.options, onlyInt: true };
+    }
+    app.save(productsCol);
+  }
+
+  const stockMovementsCol = app.findCollectionByNameOrId('stock_movements');
+  if (stockMovementsCol) {
+    const fields = stockMovementsCol.schema || stockMovementsCol.fields || [];
+    const qtyField = fields.find(f => f.name === 'qty');
+    if (qtyField) {
+      qtyField.options = { ...qtyField.options, onlyInt: true };
+    }
+    app.save(stockMovementsCol);
+  }
+
+  const transactionItemsCol = app.findCollectionByNameOrId('transaction_items');
+  if (transactionItemsCol) {
+    const fields = transactionItemsCol.schema || transactionItemsCol.fields || [];
+    const qtyField = fields.find(f => f.name === 'qty');
+    if (qtyField) {
+      qtyField.options = { ...qtyField.options, onlyInt: true };
+    }
+    app.save(transactionItemsCol);
+  }
+});

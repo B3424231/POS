@@ -1,0 +1,120 @@
+<div class="view-panel hidden" id="view-profile">
+  <header class="dashboard-header">
+    <h2>Profile</h2>
+  </header>
+
+  <div class="profile-layout">
+    <section class="profile-summary panel">
+      <div class="profile-avatar" aria-hidden="true">
+        <svg viewbox="0 0 24 24">
+          <path d="M20 21a8 8 0 0 0-16 0"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+      <div class="profile-summary__body">
+        <p class="profile-eyebrow">Signed in as</p>
+        <h3 id="profile-display-name">User</h3>
+        <span id="profile-role-badge" class="profile-role-badge">Role</span>
+      </div>
+      <dl class="profile-meta">
+        <div>
+          <dt>Email</dt>
+          <dd id="profile-meta-email">-</dd>
+        </div>
+        <div>
+          <dt>Username</dt>
+          <dd id="profile-meta-username">-</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd id="profile-meta-status">Active</dd>
+        </div>
+        <div>
+          <dt>Last Login</dt>
+          <dd id="profile-meta-last-login">Current session</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="profile-card panel">
+      <div class="panel-header">
+        <h3>
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Account Details
+        </h3>
+      </div>
+      <form class="profile-form panel-body" id="profile-details-form">
+        <label class="profile-field">
+          <span>Full Name</span>
+          <input id="profile-fullname" maxlength="160" placeholder="Enter your full name" type="text" />
+        </label>
+        <label class="profile-field">
+          <span>Phone</span>
+          <input id="profile-phone" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="Enter 11-digit phone number" type="tel" />
+          <small class="profile-field-hint">Numbers only, exactly 11 digits.</small>
+        </label>
+        <label class="profile-field">
+          <span>Email</span>
+          <input id="profile-email" readonly type="email" />
+        </label>
+        <div class="profile-actions">
+          <button class="btn-primary" id="profile-save-details-btn" type="submit">
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            Save Details
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="profile-card panel">
+      <div class="panel-header">
+        <h3>
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <rect height="11" rx="2" width="18" x="3" y="11"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Security
+        </h3>
+      </div>
+      <div class="profile-form panel-body">
+        <p class="profile-field-hint">Save a private recovery code now so you can reset your own password if you forget it. Each code works once; saving a new one replaces the previous code.</p>
+        <button class="btn-primary" id="profile-save-recovery-btn" type="button">Save My Password Recovery Code</button>
+        <div data-role="admin">
+          <p class="profile-field-hint">An owner code can create a new Admin if all Admin logins are lost. It expires in 24 hours.</p>
+          <button class="btn-primary" id="profile-save-owner-recovery-btn" type="button">Save Admin Access Recovery Code</button>
+        </div>
+      </div>
+      <form class="profile-form panel-body" id="profile-password-form">
+        <label class="profile-field">
+          <span>Current Password</span>
+          <input autocomplete="current-password" id="profile-current-password" placeholder="Enter current password" type="password" />
+        </label>
+        <label class="profile-field">
+          <span>New Password</span>
+          <input autocomplete="new-password" id="profile-new-password" minlength="8" placeholder="Minimum 8 characters" type="password" />
+        </label>
+        <label class="profile-field">
+          <span>Confirm New Password</span>
+          <input autocomplete="new-password" id="profile-confirm-password" minlength="8" placeholder="Re-enter new password" type="password" />
+        </label>
+        <div class="profile-actions">
+          <button class="btn-primary" id="profile-change-password-btn" type="submit">
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <path d="M15 7h1a5 5 0 0 1 0 10h-1"></path>
+              <path d="M9 17H8A5 5 0 0 1 8 7h1"></path>
+              <line x1="8" x2="16" y1="12" y2="12"></line>
+            </svg>
+            Change Password
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>

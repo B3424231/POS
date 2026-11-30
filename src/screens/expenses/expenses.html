@@ -1,0 +1,136 @@
+<div class="view-panel hidden" id="view-expenses">
+          <header class="dashboard-header">
+            <div>
+              <h2>Expenses</h2>
+            </div>
+            <div class="header-actions">
+              <button class="white-action-btn" id="expenses-export-btn" type="button" style="background-color: #1e40af; border-color: #1e40af; color: #ffffff;">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" x2="12" y1="15" y2="3"></line>
+                </svg>
+                Export Excel
+              </button>
+              <button class="white-action-btn" id="expenses-print-btn" type="button">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect height="8" width="12" x="6" y="14"></rect>
+                </svg>
+                Print
+              </button>
+              <button class="white-action-btn" id="expenses-void-history-btn" type="button" style="color: #dc2626; border-color: #fca5a5; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(220, 38, 38, 0.08); transition: all 0.15s ease;" title="View Voided Expenses Audit History Log">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4h6v2"></path></svg>
+                <span>Voided Expenses Log</span>
+                <span class="inv-status inv-status--danger" id="voided-expenses-count-badge" style="font-size: 11px; padding: 1px 7px; margin-left: 2px; font-weight: 700;">0</span>
+              </button>
+            </div>
+          </header>
+          <div class="inv-stat-row expenses-stat-row">
+            <div class="inv-stat-card inv-stat-card--red">
+              <div class="inv-stat-icon">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                  <path d="M12 1v22"></path>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+              <div class="inv-stat-info">
+                <span class="inv-stat-label">EXPENSES TODAY</span>
+                <span class="inv-stat-value" id="expenses-today-total">₱ 0.00</span>
+                <span class="inv-stat-sub">Tracked for the current day</span>
+              </div>
+            </div>
+            <div class="inv-stat-card inv-stat-card--orange">
+              <div class="inv-stat-icon">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                  <rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+                  <line x1="16" x2="16" y1="2" y2="6"></line>
+                  <line x1="8" x2="8" y1="2" y2="6"></line>
+                  <line x1="3" x2="21" y1="10" y2="10"></line>
+                </svg>
+              </div>
+              <div class="inv-stat-info">
+                <span class="inv-stat-label">THIS MONTH</span>
+                <span class="inv-stat-value" id="expenses-month-total">₱ 0.00</span>
+                <span class="inv-stat-sub">Current month spending</span>
+              </div>
+            </div>
+            <div class="inv-stat-card inv-stat-card--blue">
+              <div class="inv-stat-icon">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                  <path d="M3 7h18"></path>
+                  <path d="M6 3h12l3 4v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7l3-4z"></path>
+                  <path d="M9 12h6"></path>
+                </svg>
+              </div>
+              <div class="inv-stat-info">
+                <span class="inv-stat-label">TOTAL ENTRIES</span>
+                <span class="inv-stat-value" id="expenses-entry-count">0</span>
+                <span class="inv-stat-sub" id="expenses-category-count">0 categories</span>
+              </div>
+            </div>
+          </div>
+          <div class="products-controls">
+            <button class="add-product-btn" id="expense-add-btn" type="button">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <line x1="12" x2="12" y1="5" y2="19"></line>
+                <line x1="5" x2="19" y1="12" y2="12"></line>
+              </svg>
+              Add Expense
+            </button>
+            <div class="products-search-wrap">
+              <svg aria-hidden="true" class="search-icon" viewbox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+              </svg>
+              <input id="expenses-search" placeholder="Search by category, description, notes..." type="text" />
+            </div>
+            <div class="products-select-wrap">
+              <select id="expenses-category-filter">
+                <option value="">All Categories</option>
+              </select>
+              <svg aria-hidden="true" class="select-chevron" viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+            <div class="rep-date-range-wrap expenses-date-range">
+              <div class="rep-input-wrap rep-date-input">
+                <input id="expenses-start-date" type="date" />
+              </div>
+              <span class="rep-range-separator">-</span>
+              <div class="rep-input-wrap rep-date-input">
+                <input id="expenses-end-date" type="date" />
+              </div>
+            </div>
+            <button class="white-action-btn" id="expenses-refresh-btn" type="button">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M23 4v6h-6m-9.97 2.91a9 9 0 1 1 2.22 5.09"></path>
+              </svg>
+              Refresh
+            </button>
+          </div>
+          <div class="products-table-wrap panel">
+            <div class="products-table-scroll">
+              <table class="products-table">
+                <thead>
+                  <tr>
+                    <th style="width: 118px;">Date</th>
+                    <th style="width: 150px;">Category</th>
+                    <th>Description</th>
+                    <th style="width: 130px;">Payment</th>
+                    <th style="width: 140px;">Reference</th>
+                    <th style="width: 100px; text-align: center;">Status</th>
+                    <th style="width: 130px; text-align: right;">Amount</th>
+                    <th style="width: 110px; text-align: center;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="expenses-list-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="expenses-entries-info">Showing 0 to 0 of 0 entries</span>
+              <div class="pagination" id="expenses-pagination"></div>
+            </div>
+          </div>
+        </div>

@@ -1,0 +1,445 @@
+<div class="view-panel hidden" id="view-settings">
+          <div style="max-width: 1200px; margin: 0 auto; padding-bottom: 20px;">
+            <header class="dashboard-header" style="padding-left: 0;">
+              <h2>Settings</h2>
+            </header>
+            <div class="settings-grid">
+              <div class="settings-card panel">
+                <div class="panel-header">
+                  <h3><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg> Business Information</h3>
+                </div>
+                <div class="panel-body">
+                  <label class="field">
+                    <span>System Name</span>
+                    <div class="input-shell">
+                      <input id="setting-system-name" type="text" value="Primeah Range Construction Supplies" />
+                    </div>
+                  </label>
+                  <div class="field">
+                    <span>System Logo</span>
+                    <input accept="image/png,image/jpeg,image/webp" id="setting-system-logo-file" hidden="" type="file" />
+                    <input id="setting-system-logo-data" type="hidden" />
+                    <div class="logo-upload-wrap">
+                      <div class="logo-preview">
+                        <img alt="System logo preview" id="setting-system-logo-preview" />
+                      </div>
+                      <div class="logo-actions">
+                        <button class="btn-outline" id="setting-system-logo-choose-btn" type="button">Choose Logo</button>
+                        <button class="btn-outline btn-outline-danger" id="setting-system-logo-remove-btn" type="button">Use Default</button>
+                      </div>
+                    </div>
+                    <span class="field-hint">PNG, JPG, or WebP. Logo changes save immediately to PocketBase and appear on the login screen and customer receipts.</span>
+                  </div>
+                  <label class="field">
+                    <span>System Tagline</span>
+                    <div class="input-shell textarea-shell">
+                      <textarea id="setting-system-tagline">Manage your store.
+Track inventory. Grow your business.</textarea>
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Business Name</span>
+                    <div class="input-shell">
+                      <input id="setting-store-name" type="text" value="HARDWARE SUPPLY INC." />
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Business Address</span>
+                    <div class="input-shell">
+                      <input id="setting-store-address" type="text" value="123 Industrial Ave, Tech City" />
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Phone Number</span>
+                    <div class="input-shell">
+                      <input id="setting-store-phone" type="text" value="Tel: (02) 8123-4567" />
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Business TIN / Tax ID</span>
+                    <div class="input-shell">
+                      <input id="setting-store-tin" type="text" placeholder="e.g. 123-456-789-000" />
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Email</span>
+                    <div class="input-shell">
+                      <input id="setting-store-email" type="email" value="hardwareshop@gmail.com" />
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Facebook / Social Page</span>
+                    <div class="input-shell">
+                      <input id="setting-store-social" type="text"
+                        placeholder="e.g. facebook.com/primeahrange" />
+                    </div>
+                    <span class="field-hint">Displayed with the business contact details on customer receipts.</span>
+                  </label>
+
+                  <div class="settings-action">
+                    <button class="btn-primary" id="settings-business-save-btn"><svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                      </svg> Save Changes</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-card panel">
+                <div class="panel-header">
+                  <h3><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" x2="8" y1="13" y2="13"></line>
+                      <line x1="16" x2="8" y1="17" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg> Receipt Settings</h3>
+                </div>
+                <div class="panel-body">
+                  <label class="field">
+                    <span>Receipt Header</span>
+                    <div class="input-shell textarea-shell">
+                      <textarea id="setting-receipt-header">Thank you for your purchase!
+Visit us again.</textarea>
+                    </div>
+                  </label>
+                  <label class="field">
+                    <span>Receipt Footer</span>
+                    <div class="input-shell textarea-shell">
+                      <textarea id="setting-receipt-footer">No returns without receipt.
+Goods sold are not refundable.</textarea>
+                    </div>
+                  </label>
+                  <div class="toggle-row">
+                    <span>Show Item Code on Receipt</span>
+                    <label class="switch"><input checked="" type="checkbox" /><span class="slider"></span></label>
+                  </div>
+                  <div class="settings-action">
+                    <button class="btn-primary" id="settings-receipt-save-btn"><svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                      </svg> Save Changes</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-card panel">
+                <div class="panel-header">
+                  <h3><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                      </path>
+                    </svg> General Settings</h3>
+                </div>
+                <div class="panel-body">
+
+                  <label class="field">
+                    <span>Low Stock Alert Threshold</span>
+                    <div class="input-shell">
+                      <input id="global-low-stock-threshold" min="0" type="number" value="10" />
+                    </div>
+                    <span class="field-hint">Show alert if stock is equal or below this value</span>
+                  </label>
+                  <label class="field">
+                    <span>Items Per Page</span>
+                    <div class="usr-select-wrap">
+                      <select id="setting-items-per-page">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                      </select>
+                      <svg class="usr-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6 9 6 6 6-6"></path>
+                      </svg>
+                    </div>
+                  </label>
+                  <div class="settings-action">
+                    <button class="btn-primary" id="settings-general-save-btn"><svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                      </svg> Save Changes</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-card panel">
+                <div class="panel-header">
+                  <h3><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                      <rect height="14" rx="2" width="20" x="2" y="5"></rect>
+                      <line x1="2" x2="22" y1="10" y2="10"></line>
+                    </svg> Payment Methods</h3>
+                </div>
+                <div class="panel-body">
+                  <div class="payment-methods-list" id="settings-payment-methods-list"
+                    style="overflow-y: auto; margin-bottom: 15px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px;">
+                    <!-- dynamically populated -->
+                  </div>
+                  <div class="settings-action" style="display: flex; gap: 8px;">
+                    <div class="input-shell" style="flex: 1; margin: 0;">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                      </svg>
+                      <input id="new-payment-method-input" placeholder="New Method (e.g. Card)" style="width: 100%;"
+                        type="text" />
+                    </div>
+                    <button class="btn-primary" id="add-payment-method-btn"
+                      style="padding: 0 16px; white-space: nowrap;">Add</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-card panel">
+                <div class="panel-header">
+                  <h3><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                      <rect height="7" width="7" x="3" y="3"></rect>
+                      <rect height="7" width="7" x="14" y="3"></rect>
+                      <rect height="7" width="7" x="14" y="14"></rect>
+                      <rect height="7" width="7" x="3" y="14"></rect>
+                    </svg> Product Categories</h3>
+                </div>
+                <div class="panel-body">
+                  <div class="category-list" id="settings-category-list"
+                    style="overflow-y: auto; margin-bottom: 15px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px;">
+                    <!-- dynamically populated -->
+                  </div>
+                  <div class="settings-action" style="display: flex; gap: 8px;">
+                    <div class="input-shell" style="flex: 1; margin: 0;">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                      </svg>
+                      <input id="new-category-input" placeholder="New Category" style="width: 100%;" type="text" />
+                    </div>
+                    <button type="button" class="btn-primary" id="add-category-btn"
+                      style="padding: 0 16px; white-space: nowrap;">Add</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-card panel">
+                <div class="panel-header">
+                  <h3><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                      <line x1="7" x2="7.01" y1="7" y2="7"></line>
+                    </svg> Expense Categories</h3>
+                </div>
+                <div class="panel-body">
+                  <p class="field-hint" style="margin: 0 0 12px;">
+                    Removing a category only removes it from future choices. Existing expense records are preserved.
+                  </p>
+                  <div class="category-list" id="settings-expense-category-list"
+                    style="overflow-y: auto; margin-bottom: 15px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px;">
+                    <!-- dynamically populated -->
+                  </div>
+                  <div class="settings-action" style="display: flex; gap: 8px;">
+                    <div class="input-shell" style="flex: 1; margin: 0;">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                      </svg>
+                      <input id="new-expense-category-input" placeholder="New Expense Category" style="width: 100%;" type="text" />
+                    </div>
+                    <button type="button" class="btn-primary" id="add-expense-category-btn"
+                      style="padding: 0 16px; white-space: nowrap;">Add</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-card panel settings-license-card">
+                <div class="panel-header">
+                  <h3>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                      <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Software License
+                  </h3>
+                </div>
+                <div class="panel-body">
+                  <div class="settings-license-status" id="settings-license-status">
+                    <span>License status</span>
+                    <strong id="settings-license-status-value">Checking...</strong>
+                  </div>
+                  <dl class="settings-license-details">
+                    <div>
+                      <dt>Licensed to</dt>
+                      <dd id="settings-license-customer">—</dd>
+                    </div>
+                    <div>
+                      <dt>License ID</dt>
+                      <dd id="settings-license-id">—</dd>
+                    </div>
+                    <div>
+                      <dt>Device code</dt>
+                      <dd id="settings-license-device">—</dd>
+                    </div>
+                    <div>
+                      <dt>License type</dt>
+                      <dd id="settings-license-type">—</dd>
+                    </div>
+                    <div>
+                      <dt>Expiration</dt>
+                      <dd id="settings-license-expiry">—</dd>
+                    </div>
+                  </dl>
+                  <p class="settings-license-note">
+                    The license is signed for this computer. Restoring business data on another
+                    device does not transfer the software license.
+                  </p>
+                  <div class="settings-action">
+                    <button class="btn-outline" id="settings-license-import-btn" type="button">
+                      Replace License
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-card panel settings-data-card">
+                <div class="panel-header">
+                  <h3><svg fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                      <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                      <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>
+                      <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path>
+                    </svg> Data Backup &amp; Restore</h3>
+                </div>
+                <div class="panel-body">
+                  <div class="data-management-note">
+                    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                      <path d="M12 9v4"></path>
+                      <path d="M12 17h.01"></path>
+                      <path d="M10.3 2.9 1.8 17a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 2.9a2 2 0 0 0-3.4 0z"></path>
+                    </svg>
+                    <p>Back up sales, products, inventory, accounting records, users, settings, and local images to another drive.</p>
+                  </div>
+                  <div class="backup-location-block">
+                    <label for="settings-backup-directory">Automatic Backup Location</label>
+                    <div class="backup-location-row">
+                      <input id="settings-backup-directory" type="text" readonly
+                        placeholder="Choose a USB drive or cloud-synced folder" />
+                      <button type="button" class="btn-outline" id="settings-backup-directory-btn">
+                        Choose Folder
+                      </button>
+                    </div>
+                    <p class="backup-location-warning" id="settings-backup-location-warning" aria-live="polite"></p>
+                  </div>
+                  <div class="auto-backup-options">
+                    <label class="backup-toggle-row" for="settings-auto-backup-enabled">
+                      <span>
+                        <strong>Automatic Backups</strong>
+                        <small>Runs while this app is open.</small>
+                      </span>
+                      <span class="switch">
+                        <input id="settings-auto-backup-enabled" type="checkbox" />
+                        <span class="slider"></span>
+                      </span>
+                    </label>
+                    <label class="backup-select-field">
+                      <span>Schedule</span>
+                      <select id="settings-auto-backup-frequency">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                      </select>
+                    </label>
+                    <label class="backup-select-field">
+                      <span>Retention</span>
+                      <select id="settings-backup-retention-count">
+                        <option value="7">Keep latest 7</option>
+                        <option value="30">Keep latest 30</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="backup-status-panel" id="settings-backup-status" aria-live="polite">
+                    <div class="backup-status-heading">
+                      <span>Backup Status</span>
+                      <strong id="settings-backup-status-label">Not configured</strong>
+                    </div>
+                    <dl>
+                      <div>
+                        <dt>Next due</dt>
+                        <dd id="settings-backup-next-run">—</dd>
+                      </div>
+                      <div>
+                        <dt>Last successful</dt>
+                        <dd id="settings-backup-last-success">Never</dd>
+                      </div>
+                      <div>
+                        <dt>Last backup</dt>
+                        <dd id="settings-backup-last-path">—</dd>
+                      </div>
+                    </dl>
+                    <p class="backup-status-error" id="settings-backup-last-error" hidden></p>
+                  </div>
+                  <div class="backup-row">
+                    <div class="backup-info">
+                      <h4>Run Configured Backup Now</h4>
+                      <p>Save immediately to the automatic backup location.</p>
+                    </div>
+                    <button type="button" class="btn-success" id="settings-auto-backup-now-btn">
+                      <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M12 3v12"></path>
+                        <path d="m7 10 5 5 5-5"></path>
+                        <path d="M5 21h14"></path>
+                      </svg>
+                      Back Up Now
+                    </button>
+                  </div>
+                  <div class="backup-divider"></div>
+                  <div class="backup-row">
+                    <div class="backup-info">
+                      <h4>Manual Backup</h4>
+                      <p>Choose a different location for a one-time backup.</p>
+                    </div>
+                    <button type="button" class="btn-success" id="settings-data-backup-btn">
+                      <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M12 3v12"></path>
+                        <path d="m7 10 5 5 5-5"></path>
+                        <path d="M5 21h14"></path>
+                      </svg>
+                      Choose &amp; Back Up
+                    </button>
+                  </div>
+                  <div class="backup-divider" data-role="admin"></div>
+                  <div class="backup-row admin-only-feature" data-role="admin" id="settings-restore-row">
+                    <div class="backup-info">
+                      <h4>Restore All Data</h4>
+                      <p>Select an app backup folder or a copied pb_data folder.</p>
+                    </div>
+                    <button type="button" class="btn-restore-data" id="settings-data-restore-btn">
+                      <svg aria-hidden="true" viewbox="0 0 24 24">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                        <path d="M12 7v5l3 2"></path>
+                      </svg>
+                      Restore Data
+                    </button>
+                  </div>
+                  <p class="restore-safety-note admin-only-feature" data-role="admin" id="settings-restore-note">Before restoring, the current database is automatically saved to a recovery folder.</p>
+                  <div class="backup-divider" data-role="admin"></div>
+                  <div class="data-danger-zone admin-only-feature" data-role="admin" id="settings-danger-zone">
+                    <div class="backup-info">
+                      <h4>Delete All Business Data</h4>
+                      <p>
+                        Permanently clears products, inventory, sales, receiving, accounting,
+                        expenses, and activity history. User accounts, Settings, and the device
+                        license are kept. A recovery backup is created in Documents first.
+                      </p>
+                    </div>
+                    <button type="button" class="btn-delete-all-data" id="settings-delete-all-data-btn">
+                      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                        <path d="M3 6h18"></path>
+                        <path d="M8 6V4h8v2"></path>
+                        <path d="M19 6l-1 14H6L5 6"></path>
+                        <path d="M10 11v5"></path>
+                        <path d="M14 11v5"></path>
+                      </svg>
+                      Delete All Data
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>

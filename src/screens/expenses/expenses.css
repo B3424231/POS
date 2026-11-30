@@ -1,0 +1,87 @@
+#view-expenses {
+  height: calc(100vh - 40px - 26px - 18px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#view-expenses .expenses-stat-row {
+  margin-bottom: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.expenses-date-range {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 38px;
+}
+
+.expenses-date-range .rep-input-wrap {
+  border: none;
+  margin: 0;
+}
+
+.expenses-date-range input {
+  border: none;
+  padding: 0 12px;
+  height: 100%;
+  outline: none;
+}
+
+#view-expenses .products-table td.expense-amount {
+  text-align: right;
+  font-weight: 700;
+  color: #b91c1c;
+  white-space: nowrap;
+}
+
+#view-expenses .products-table {
+  min-width: 1080px;
+}
+
+#view-expenses .products-table td.expense-status-cell,
+#view-expenses .products-table td.expense-actions-cell {
+  text-align: center;
+}
+
+.expense-category-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.expense-muted {
+  color: #94a3b8;
+  font-size: 10.5px;
+}
+
+@media (max-width: 980px) {
+  #view-expenses .expenses-stat-row {
+    grid-template-columns: 1fr;
+  }
+
+  #view-expenses .products-controls {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  #view-expenses .products-search-wrap {
+    min-width: 100%;
+    order: 5;
+  }
+}
+
+#expenses-void-history-btn:hover {
+  background-color: #fef2f2 !important;
+  border-color: #f87171 !important;
+  color: #b91c1c !important;
+}

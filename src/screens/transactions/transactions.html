@@ -1,0 +1,230 @@
+<div class="view-panel hidden" id="view-transactions">
+  <header class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <h2 style="margin: 0;">Transactions</h2>
+      <p class="users-header-subtitle" style="margin: 4px 0 0 0; color: #64748b; font-size: 13px;">View POS sales ledger, customer invoice receipts, and audit voided transactions.</p>
+    </div>
+    <div class="header-actions">
+      <button id="transactions-daily-items-btn" type="button" class="btn btn--secondary">Daily Items Sold</button>
+      <button id="transactions-void-history-btn" type="button" class="btn btn--secondary" style="color: #dc2626; border-color: #fca5a5; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; padding: 7px 14px; font-size: 12.5px; background: #fff; cursor: pointer; box-shadow: 0 1px 2px rgba(220, 38, 38, 0.08); transition: all 0.15s ease;" title="View History of Voided Transactions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4h6v2"></path></svg>
+        <span>Voided Transactions Log</span>
+        <span class="inv-status inv-status--danger" id="voided-transactions-count-badge" style="font-size: 11px; padding: 1px 7px; margin-left: 2px; font-weight: 700;">0</span>
+      </button>
+    </div>
+  </header>
+          <div class="inv-stat-row" style="margin-bottom: 20px; grid-template-columns: repeat(2, 1fr);">
+            <div class="inv-stat-card inv-stat-card--blue">
+              <div class="inv-stat-icon">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" x2="8" y1="13" y2="13"></line>
+                  <line x1="16" x2="8" y1="17" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <div class="inv-stat-info">
+                <span class="inv-stat-label">TRANSACTIONS TODAY</span>
+                <span class="inv-stat-value" id="trx-today-count">0</span>
+                <span class="inv-stat-sub trend-up"
+                  style="display:flex; align-items:center; gap:4px; margin-top:2px; font-weight:600; color:#16a34a;"><svg
+                    fill="none" stroke="currentColor" stroke-width="2.2" style="width:12px;height:12px;"
+                    viewbox="0 0 24 24">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg> 0.0% vs yesterday</span>
+              </div>
+            </div>
+            <div class="inv-stat-card inv-stat-card--green">
+              <div class="inv-stat-icon">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                  <line x1="12" x2="12" y1="1" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+              <div class="inv-stat-info">
+                <span class="inv-stat-label">TOTAL SALES TODAY</span>
+                <span class="inv-stat-value" id="trx-today-sales">₱ 0.00</span>
+                <span class="inv-stat-sub trend-up"
+                  style="display:flex; align-items:center; gap:4px; margin-top:2px; font-weight:600; color:#16a34a;"><svg
+                    fill="none" stroke="currentColor" stroke-width="2.2" style="width:12px;height:12px;"
+                    viewbox="0 0 24 24">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg> 0.0% vs yesterday</span>
+              </div>
+            </div>
+          </div>
+          <div class="products-controls" style="margin-bottom: 20px;">
+            <div class="products-search-wrap">
+              <svg aria-hidden="true" class="search-icon" viewbox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+              </svg>
+              <input id="transactions-search" placeholder="Search product, transaction, invoice, customer..."
+                type="text" />
+            </div>
+            <div class="rep-date-range-wrap"
+              style="display: flex; align-items: center; background: white; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; height: 38px;">
+              <div class="rep-input-wrap rep-date-input" style="border: none; margin: 0;">
+                <input id="trans-start-date" aria-label="Start date" style="border: none; padding: 0 12px; height: 100%; outline: none;"
+                  type="date" />
+              </div>
+              <span class="rep-range-separator" style="padding: 0 8px; color: #64748b;">-</span>
+              <div class="rep-input-wrap rep-date-input" style="border: none; margin: 0;">
+                <input id="trans-end-date" aria-label="End date" style="border: none; padding: 0 12px; height: 100%; outline: none;"
+                  type="date" />
+              </div>
+            </div>
+            <div class="products-select-wrap">
+              <select id="transactions-method-filter" aria-label="Payment method">
+                <option value="">All Payment Methods</option>
+              </select>
+              <svg aria-hidden="true" class="select-chevron" viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+
+            <button class="white-action-btn" id="transactions-refresh-btn">
+              <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <path d="M21 3v6h-6"></path>
+              </svg>
+              Refresh
+            </button>
+            <button class="white-action-btn" id="transactions-export-btn"
+              style="background-color: #1e40af; border-color: #1e40af; color: white;">
+              <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+              Export Excel
+            </button>
+          </div>
+          <div class="transactions-content-grid">
+            <div class="products-table-wrap panel" style="margin-bottom: 0;">
+              <div class="products-table-scroll">
+                <table class="products-table" style="font-size: 13px;">
+                  <thead>
+                    <tr>
+                      <th style="min-width: 140px; white-space: nowrap;">Transaction No.</th>
+                      <th style="min-width: 140px; white-space: nowrap;">Invoice No.</th>
+                      <th style="min-width: 160px; white-space: nowrap;">Date &amp; Time <svg fill="none" stroke="currentColor"
+                          stroke-width="2" style="width:12px;height:12px;vertical-align:middle;" viewbox="0 0 24 24">
+                          <path d="M12 5v14M19 12l-7 7-7-7"></path>
+                        </svg></th>
+                      <th style="min-width: 130px; white-space: nowrap;">Customer</th>
+                      <th style="min-width: 110px; white-space: nowrap;">Payment Method</th>
+                      <th style="text-align: center; min-width: 60px; white-space: nowrap;">Items</th>
+                      <th style="text-align: right; min-width: 90px; white-space: nowrap;">Discount</th>
+                      <th style="text-align: right; min-width: 110px; white-space: nowrap;">Total Amount</th>
+                      <th style="text-align: center; min-width: 90px; white-space: nowrap;">Status</th>
+                      <th style="width: 100px; text-align: center; white-space: nowrap;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactions-list-body">
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span id="transactions-entries-info">Showing 0 to 0 of 0 entries</span>
+                <div class="pagination" id="transactions-pagination"></div>
+              </div>
+            </div>
+            <div class="transactions-side-panel">
+              <div class="panel">
+                <div class="panel-header"
+                  style="background-color: transparent; border-bottom: none; padding-bottom: 0;">
+                  <h3 style="font-size: 14px; display: flex; align-items: center; gap: 8px;"><svg fill="none"
+                      stroke="currentColor" stroke-width="2.2" style="width:16px;height:16px;" viewbox="0 0 24 24">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" x2="8" y1="13" y2="13"></line>
+                      <line x1="16" x2="8" y1="17" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg> Transaction Details</h3>
+                  <button id="transaction-expand-btn" type="button" class="btn btn--secondary" disabled>Expand</button>
+                </div>
+                <div class="panel-body" id="trx-detail-body" style="padding: 12px 15px; font-size: 13px;">
+                  <div style="display:flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: #64748b;">Transaction No.</span>
+                    <strong id="dtl-trx-no">-</strong>
+                  </div>
+                  <div style="display:flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: #64748b;">Invoice No.</span>
+                    <strong id="dtl-inv-no">-</strong>
+                  </div>
+                  <div style="display:flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: #64748b;">Date &amp; Time</span>
+                    <strong id="dtl-date">-</strong>
+                  </div>
+                  <div style="display:flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: #64748b;">Customer</span>
+                    <strong id="dtl-cust">-</strong>
+                  </div>
+                  <div style="display:flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: #64748b;">Payment Method</span>
+                    <span id="dtl-method">-</span>
+                  </div>
+                  <div style="border-top: 1px dashed #cbd5e1; margin-bottom: 10px;"></div>
+                  <div style="display:flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: #64748b;">Items</span>
+                    <strong id="dtl-items">0</strong>
+                  </div>
+                  <div style="display:flex; justify-content: space-between; align-items: flex-end;">
+                    <span style="color: #64748b;">Total Amount</span>
+                    <strong id="dtl-total" style="color: #1e40af; font-size: 16px;">₱ 0.00</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"
+                  style="background-color: transparent; border-bottom: none; padding-bottom: 0;">
+                  <h3 style="font-size: 14px;">Payment Summary</h3>
+                </div>
+                <div class="panel-body" style="padding: 12px 15px;">
+                  <div style="position: relative; height: 140px; display: flex;">
+                    <div id="trx-payment-chart-container" style="flex: 1;"></div>
+                    <div id="trx-payment-legend"
+                      style="width: 100px; display: flex; flex-direction: column; justify-content: center;"></div>
+                  </div>
+                  <div
+                    style="text-align: right; margin-top: 6px; font-size: 11px; color: #94a3b8; display: flex; align-items: center; justify-content: flex-end; gap: 4px;">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" style="width: 12px; height: 12px;"
+                      viewbox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span id="trx-last-updated">Last Updated: Just now</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <dialog id="transaction-expanded-dialog" class="transaction-review-dialog" aria-labelledby="transaction-expanded-title">
+            <header class="transaction-review-header">
+              <h2 id="transaction-expanded-title">Transaction Details</h2>
+              <button type="button" class="btn btn--secondary" data-close-review>Close</button>
+            </header>
+            <div id="transaction-expanded-body" class="transaction-review-body"></div>
+          </dialog>
+          <dialog id="transactions-daily-dialog" class="transaction-review-dialog" aria-labelledby="transactions-daily-title">
+            <header class="transaction-review-header">
+              <h2 id="transactions-daily-title">Daily Items Sold</h2>
+              <button type="button" class="btn btn--secondary" data-close-review>Close</button>
+            </header>
+            <div class="transaction-review-body">
+              <label class="daily-items-date">Sales date <input type="date" id="transactions-daily-date" /></label>
+              <p>Products combined across all completed sales for this date.</p>
+              <div id="transactions-daily-summary" class="daily-items-summary" aria-live="polite"></div>
+              <div class="daily-items-table-wrap">
+                <table class="daily-items-table">
+                  <thead><tr><th>Product</th><th>Unit</th><th>Quantity Sold</th><th>Sales Amount</th></tr></thead>
+                  <tbody id="transactions-daily-items-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </dialog>
+        </div>

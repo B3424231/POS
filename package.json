@@ -1,0 +1,103 @@
+{
+  "name": "my-pos-inventory",
+  "productName": "my-pos-inventory",
+  "version": "1.0.1",
+  "description": "My Electron application description",
+  "main": ".webpack/main",
+  "private": true,
+  "scripts": {
+    "start": "electron-forge start",
+    "build:webpack": "node scripts/build-webpack.js",
+    "package": "npm run pack",
+    "pack": "npm run build:webpack && electron-builder --win --x64 --dir",
+    "dist": "npm run build:webpack && electron-builder --win --x64",
+    "make": "npm run dist",
+    "publish": "electron-builder --publish always",
+    "test:license": "node scripts/test-offline-license.js",
+    "test:all-pages": "node scripts/test-all-17-pages-comprehensive.js",
+    "lint": "echo \"No linting configured\""
+  },
+  "build": {
+    "appId": "com.primeah-range.construction-supply.pos",
+    "productName": "my-pos-inventory",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      ".webpack/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": ".webpack/x64/main/index.js"
+    },
+    "extraResources": [
+      {
+        "from": "pocketbase",
+        "to": "pocketbase",
+        "filter": [
+          "pocketbase.exe"
+        ]
+      },
+      {
+        "from": "pb_migrations",
+        "to": "pb_migrations"
+      },
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": [
+          "app-icon.png",
+          "app-icon.ico",
+          "license-public-key.pem"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/app-icon.ico",
+      "uninstallerIcon": "assets/app-icon.ico"
+    }
+  },
+  "keywords": [],
+  "author": {
+    "name": "reysolamillo123",
+    "email": "solamillo.rey@dnsc.edu.ph"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@electron-forge/cli": "^7.11.2",
+    "@electron-forge/maker-deb": "^7.11.2",
+    "@electron-forge/maker-rpm": "^7.11.2",
+    "@electron-forge/maker-squirrel": "^7.11.2",
+    "@electron-forge/maker-zip": "^7.11.2",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
+    "@electron-forge/plugin-fuses": "^7.11.2",
+    "@electron-forge/plugin-webpack": "^7.11.2",
+    "@vercel/webpack-asset-relocator-loader": "^1.7.3",
+    "css-loader": "^6.11.0",
+    "electron": "42.4.0",
+    "electron-builder": "^26.15.3",
+    "node-loader": "^2.1.0",
+    "style-loader": "^3.3.4"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1",
+    "jsbarcode": "^3.12.3"
+  }
+}

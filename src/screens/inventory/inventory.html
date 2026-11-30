@@ -1,0 +1,321 @@
+<div class="view-panel hidden" id="view-inventory">
+  <header class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <h2 style="margin: 0;">Inventory</h2>
+      <p style="margin: 4px 0 0 0; color: #64748b; font-size: 13px;">Manage warehouse stock levels, low stock warnings, audits, and customer/supplier returns (RMA).</p>
+    </div>
+    <div class="header-actions" style="display: flex; gap: 10px; align-items: center;">
+      <button id="inventory-returns-history-btn" type="button" class="btn btn--secondary" style="color: #0284c7; border-color: #bae6fd; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; padding: 7px 14px; font-size: 12.5px; background: #fff; cursor: pointer; box-shadow: 0 1px 2px rgba(2, 132, 199, 0.08); transition: all 0.15s ease;" title="View Returns & RMA History Log">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+        <span>Returns &amp; RMA History Log</span>
+        <span class="inv-status" id="inventory-returns-count-badge" style="font-size: 11px; padding: 1px 7px; margin-left: 2px; font-weight: 700; background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">0</span>
+      </button>
+    </div>
+  </header>
+  <!-- Inventory Stat Cards -->
+  <section aria-label="Inventory metrics" class="inv-stat-row">
+    <div class="inv-stat-card inv-stat-card--blue">
+      <div class="inv-stat-icon">
+        <svg aria-hidden="true" viewbox="0 0 24 24">
+          <path
+            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+          </path>
+        </svg>
+      </div>
+      <div class="inv-stat-info">
+        <span class="inv-stat-label">TOTAL STOCK ITEMS</span>
+        <span class="inv-stat-value" id="inv-total-items">0</span>
+        <span class="inv-stat-sub">All items in inventory</span>
+      </div>
+    </div>
+    <div class="inv-stat-card inv-stat-card--orange">
+      <div class="inv-stat-icon">
+        <svg aria-hidden="true" viewbox="0 0 24 24">
+          <path d="m10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+          </path>
+          <line x1="12" x2="12" y1="9" y2="13"></line>
+          <line x1="12" x2="12.01" y1="17" y2="17"></line>
+        </svg>
+      </div>
+      <div class="inv-stat-info">
+        <span class="inv-stat-label">LOW STOCK ITEMS</span>
+        <span class="inv-stat-value" id="inv-low-items">0</span>
+        <span class="inv-stat-sub">Need reordering soon</span>
+      </div>
+    </div>
+    <div class="inv-stat-card inv-stat-card--red">
+      <div class="inv-stat-icon">
+        <svg aria-hidden="true" viewbox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="4.93" x2="19.07" y1="4.93" y2="19.07"></line>
+        </svg>
+      </div>
+      <div class="inv-stat-info">
+        <span class="inv-stat-label">OUT OF STOCK</span>
+        <span class="inv-stat-value" id="inv-out-items">0</span>
+        <span class="inv-stat-sub">Currently unavailable</span>
+      </div>
+    </div>
+    <div class="inv-stat-card inv-stat-card--green">
+      <div class="inv-stat-icon">
+        <svg aria-hidden="true" viewbox="0 0 24 24">
+          <line x1="12" x2="12" y1="1" y2="23"></line>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+      </div>
+      <div class="inv-stat-info">
+        <span class="inv-stat-label">STOCK VALUE</span>
+        <span class="inv-stat-value inv-stat-value--lg" id="inv-stock-value">₱ 0.00</span>
+        <span class="inv-stat-sub">Total inventory value</span>
+      </div>
+    </div>
+  </section>
+  <!-- Inventory Action Bar -->
+  <div class="inv-action-bar">
+    <div class="inv-action-btns">
+      <button type="button" class="inv-btn inv-btn--stock-in" id="inv-stock-in-btn" data-role="admin">
+        <svg aria-hidden="true" viewbox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>
+        Stock In
+      </button>
+      <button type="button" class="inv-btn inv-btn--stock-out" id="inv-stock-out-btn" data-role="admin">
+        <svg aria-hidden="true" viewbox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" x2="12" y1="3" y2="15"></line>
+        </svg>
+        Stock Out
+      </button>
+      <button type="button" class="inv-btn" id="inv-audit-btn" style="background-color: #0284c7; color: white;">
+        <svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        Physical Count (Audit)
+      </button>
+      <button type="button" class="inv-btn" id="inv-returns-btn" style="background-color: #6366f1; color: white;">
+        <svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        Returns &amp; RMA
+      </button>
+    </div>
+    <div class="inv-filters">
+      <div class="inv-cat-select-wrap">
+        <select id="inv-category-filter">
+          <option value="">All Categories</option>
+        </select>
+        <svg aria-hidden="true" class="select-chevron" viewbox="0 0 24 24">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </div>
+      <div class="inv-cat-select-wrap">
+        <select id="inv-location-filter">
+          <option value="">All Locations</option>
+        </select>
+        <svg aria-hidden="true" class="select-chevron" viewbox="0 0 24 24">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </div>
+      <div class="inv-search-wrap">
+        <svg aria-hidden="true" viewbox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+        </svg>
+        <input id="inv-search" placeholder="Search product, barcode..." type="text" />
+        <button type="button" aria-label="Clear search" class="inv-search-clear" id="inv-search-clear-btn" hidden>
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Inventory Split Layout: Table + Movement Sidebar -->
+  <div class="inv-layout">
+    <aside class="inv-detail-card panel">
+      <div class="inv-detail-head">
+        <div>
+          <span class="inv-detail-kicker">Selected Item</span>
+          <h3 id="inv-selected-name">No product selected</h3>
+          <p id="inv-selected-subtitle">Choose an item from the inventory table to inspect its details.</p>
+        </div>
+        <span class="inv-status inv-status--neutral" id="inv-selected-status-badge">Waiting</span>
+      </div>
+      <div class="inv-detail-media" id="inv-selected-image">
+        <div class="inv-detail-media__placeholder">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+      </div>
+      <div class="inv-detail-actions">
+        <button class="inv-secondary-btn inv-secondary-btn--edit" id="inv-edit-product-btn" data-role="admin" type="button">Edit Product</button>
+        <button class="inv-secondary-btn inv-secondary-btn--barcode" id="inv-print-barcode-btn" type="button">Print Barcode</button>
+      </div>
+      <div class="inv-detail-grid">
+        <div class="inv-detail-field">
+          <span>Product Code</span>
+          <strong id="inv-selected-code">-</strong>
+        </div>
+        <div class="inv-detail-field">
+          <span>Barcode</span>
+          <strong id="inv-selected-barcode">-</strong>
+        </div>
+        <div class="inv-detail-field">
+          <span>Category</span>
+          <strong id="inv-selected-category">-</strong>
+        </div>
+        <div class="inv-detail-field">
+          <span>Location</span>
+          <strong id="inv-selected-location">-</strong>
+        </div>
+        <div class="inv-detail-field">
+          <span>Brand</span>
+          <strong id="inv-selected-brand">-</strong>
+        </div>
+        <div class="inv-detail-field">
+          <span>Unit</span>
+          <strong id="inv-selected-unit">-</strong>
+        </div>
+        <div class="inv-detail-field">
+          <span>Current Stock</span>
+          <strong id="inv-selected-stock">-</strong>
+        </div>
+        <div class="inv-detail-field">
+          <span>Reorder Level</span>
+          <strong id="inv-selected-reorder">-</strong>
+        </div>
+      </div>
+      <div class="inv-insight-row">
+        <div class="inv-insight-card">
+          <span>Sales Price</span>
+          <strong id="inv-selected-price">₱0.00</strong>
+        </div>
+        <div class="inv-insight-card">
+          <span>Wholesale Price</span>
+          <strong id="inv-selected-wholesale">₱0.00</strong>
+        </div>
+        <div class="inv-insight-card">
+          <span>Markup %</span>
+          <strong id="inv-selected-markup">0.00%</strong>
+        </div>
+        <div class="inv-insight-card">
+          <span>Profit</span>
+          <strong id="inv-selected-profit">₱0.00</strong>
+        </div>
+        <div class="inv-insight-card">
+          <span>Stock Value</span>
+          <strong id="inv-selected-value">₱0.00</strong>
+        </div>
+      </div>
+      <div class="inv-detail-note">
+        <span>Description / Spec</span>
+        <p id="inv-selected-description">No description available.</p>
+      </div>
+      <div class="inv-detail-foot">
+        <span>Last updated</span>
+        <strong id="inv-selected-updated">-</strong>
+      </div>
+    </aside>
+    <div class="inv-workspace">
+      <section class="inv-table-wrap panel">
+        <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <h3>
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <path d="M3 5h18"></path>
+              <path d="M3 12h18"></path>
+              <path d="M3 19h18"></path>
+            </svg>
+            Inventory Register
+          </h3>
+          <a class="view-all-link" href="#" id="inv-view-all-register-btn" style="color: #2563eb; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px;"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            View All
+          </a>
+        </div>
+        <div class="inv-table-scroll">
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th style="width: 28px;">#</th>
+                <th style="min-width: 75px;">Code</th>
+                <th style="min-width: 100px;">Product Name</th>
+                <th style="min-width: 75px;">Barcode</th>
+                <th style="min-width: 70px;">Category</th>
+                <th style="min-width: 75px;">Location</th>
+                <th style="min-width: 45px;">Unit</th>
+                <th style="min-width: 50px;">Stock</th>
+                <th style="min-width: 50px;">Reorder</th>
+                <th style="min-width: 80px;">Updated</th>
+                <th style="min-width: 70px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="inv-table-body"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="inv-entries-info">Showing 0 entries</span>
+          <div class="pagination" id="inv-pagination"></div>
+        </div>
+      </section>
+      <div class="inv-bottom-grid">
+        <section class="inv-audit-card panel">
+          <div class="panel-header">
+            <div class="inv-audit-header-left">
+              <h3>
+                <svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                Stock Audit Trail
+              </h3>
+              <div class="inv-audit-scope-toggle" id="inv-audit-scope-toggle">
+                <button type="button" class="inv-audit-scope-btn active" id="inv-audit-scope-all">All</button>
+                <button type="button" class="inv-audit-scope-btn" id="inv-audit-scope-selected">Selected Item</button>
+              </div>
+            </div>
+            <a class="view-all-link" href="#" id="inv-view-movements-btn">View All</a>
+          </div>
+          <div class="inv-audit-list" id="inv-movements-list"></div>
+        </section>
+        <section class="inv-snapshot-card panel">
+          <div class="panel-header">
+            <h3>
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+              Inventory Snapshot
+            </h3>
+          </div>
+          <div class="inv-snapshot-list">
+            <div class="inv-snapshot-item">
+              <span>Status</span>
+              <strong id="inv-selected-status-text">No selection</strong>
+            </div>
+            <div class="inv-snapshot-item">
+              <span>Reorder Gap</span>
+              <strong id="inv-selected-gap">-</strong>
+            </div>
+            <div class="inv-snapshot-item">
+              <span>Movement Count</span>
+              <strong id="inv-selected-movement-count">0</strong>
+            </div>
+            <div class="inv-snapshot-item">
+              <span>Search Result</span>
+              <strong id="inv-selected-filter-count">0 items visible</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

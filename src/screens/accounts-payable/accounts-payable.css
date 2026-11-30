@@ -1,0 +1,636 @@
+/* Accounts Payable UI */
+.ap-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 40px - 26px - 18px);
+  background: #f1f5f9;
+  min-height: 0;
+}
+
+.ap-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: #639c15;
+}
+
+.ap-top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ap-btn-list {
+  background: linear-gradient(to bottom, #3b82f6, #2563eb);
+}
+.ap-nav-group {
+  display: flex;
+  gap: 4px;
+}
+
+.ap-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  flex: 1;
+  text-align: center;
+}
+.ap-top-right { width: 220px; }
+
+.ap-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.ap-info-blocks {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ap-block {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ap-block-gray { background: #f8fafc; width: 220px; }
+.ap-block-yellow { background: #fef9c3; width: 280px; }
+
+.ap-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #334155;
+}
+.ap-field span { 
+  width: 90px; 
+  text-align: right; 
+  margin-right: 8px; 
+  flex-shrink: 0;
+  line-height: 1.1;
+  white-space: normal;
+}
+.ap-block-yellow .ap-field span {
+  width: 110px;
+}
+.ap-field input { flex: 1; height: 22px; min-width: 0; }
+
+.ap-block-new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+.ap-payee-block {
+  width: 320px;
+  gap: 10px;
+}
+.ap-field-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ap-bold-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #000;
+}
+
+.ap-split-area {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-height: 0;
+}
+
+.ap-left-panel, .ap-right-panel {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+.ap-left-panel { flex: 1; min-width: 0; }
+.ap-right-panel { flex: 1.25; min-width: 0; }
+
+.ap-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 10px;
+}
+.ap-step-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ap-step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 5px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.ap-step-badge--purple {
+  background: #f5f3ff;
+  color: #7c3aed;
+  border-color: #ddd6fe;
+}
+.ap-step-main-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.ap-step-sub-text {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  margin-left: 6px;
+}
+.ap-step-kpis {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ap-kpi-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  border-radius: 6px;
+  border: 1px solid;
+}
+.ap-kpi-chip--blue {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+.ap-kpi-chip--red {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+.ap-kpi-label {
+  font-weight: 600;
+  font-size: 11px;
+  color: #64748b;
+}
+.ap-kpi-chip strong {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-table-wrap {
+  flex: 1;
+  overflow: auto;
+  background: #ffffff;
+  min-height: 0;
+}
+
+/* Modern AP Tables */
+.ap-modern-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  min-width: 680px;
+}
+.ap-modern-table th {
+  padding: 10px 12px;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.ap-modern-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+}
+.ap-modern-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+.ap-modern-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Column specific widths & alignments for Unpaid Table */
+.ap-th-duedate { width: 105px; text-align: left; }
+.ap-th-rcvno { width: 130px; text-align: left; }
+.ap-th-supplier { text-align: left; }
+.ap-th-status { width: 90px; text-align: center; }
+.ap-th-total { width: 120px; text-align: right; }
+.ap-th-netdue { width: 120px; text-align: right; }
+.ap-th-bind { width: 75px; text-align: center; }
+
+.ap-cell-duedate { text-align: left; color: #475569; font-weight: 500; }
+.ap-cell-rcvno { text-align: left; }
+.ap-cell-supplier { text-align: left; }
+.ap-cell-status { text-align: center; }
+.ap-cell-total { text-align: right; }
+.ap-cell-netdue { text-align: right; }
+.ap-cell-bind { text-align: center; }
+
+.ap-rcv-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #334155;
+  letter-spacing: 0.02em;
+}
+.ap-supplier-text {
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+  display: block;
+}
+.ap-currency-cell {
+  font-weight: 600;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.ap-netdue-cell {
+  font-weight: 700;
+  color: #dc2626;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status Badges */
+.ap-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ap-status--overdue {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+.ap-status--unpaid {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+.ap-status--paid {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+/* Bind Button */
+.ap-btn-bind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #1d4ed8;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+.ap-btn-bind:hover {
+  background: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+}
+.ap-btn-bind:active {
+  transform: translateY(1px);
+}
+.ap-btn-bind:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Empty State */
+.ap-empty-td {
+  padding: 44px 16px !important;
+  text-align: center !important;
+  background: #fafafa !important;
+  border-bottom: none !important;
+}
+.ap-empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ap-empty-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.ap-empty-heading {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+  margin: 0;
+}
+.ap-empty-subheading {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0;
+  max-width: 320px;
+  line-height: 1.4;
+}
+
+/* Table Footer */
+.ap-unpaid-table tfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: #f8fafc;
+  border-top: 2px solid #cbd5e1;
+  box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.04);
+}
+.ap-unpaid-table tfoot td {
+  padding: 10px 12px;
+  border-bottom: none;
+}
+.ap-tfoot-label {
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+.ap-tfoot-total {
+  text-align: right;
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ap-tfoot-netdue {
+  text-align: right;
+  font-weight: 800;
+  color: #dc2626;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ap-tfoot-action {
+  width: 75px;
+}
+
+.ap-left-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 10px;
+  border-top: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.ap-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 250px;
+}
+.ap-notes .ap-label { font-size: 11px; color: #000; }
+.ap-notes textarea { height: 60px; resize: none; }
+
+.ap-totals {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.ap-total-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 11px;
+}
+.ap-total-field input { width: 100px; }
+
+.ap-bind-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ap-subviews { display: none; flex: 1; padding: 10px; flex-direction: column; }
+.ap-subview { display: none; flex: 1; }
+.ap-subview--active { display: block; height: 100%; }
+
+/* APV List View UI */
+.al-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.al-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background-color: #639c15; 
+  border-bottom: 1px solid #4d7c11;
+}
+
+.al-btn-print { margin-right: 15%; }
+
+.al-filters {
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 20px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 20px;
+}
+.al-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.al-align-center { align-items: center; }
+.al-label { font-size: 11px; color: #475569; font-weight: 600; }
+.al-input-payee { width: 220px; }
+.al-date-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.al-dash {
+  font-size: 16px;
+  font-weight: bold;
+  padding-bottom: 2px;
+}
+.al-action-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1px;
+}
+.al-btn-find, .al-btn-cancel { width: 80px; }
+
+.al-table-container {
+  flex: 1;
+  overflow: auto;
+  background: #fff;
+  min-height: 200px;
+}
+
+.al-no-result {
+  color: #ef4444;
+  font-size: 12px;
+  padding: 10px;
+  text-align: left !important;
+}
+
+.al-totals-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 20px;
+  background: #ffffff;
+  gap: 16px;
+  border-top: 1px solid #cbd5e1;
+}
+.al-total-label { font-weight: 700; font-size: 12px; }
+.al-total-field-group {
+  display: flex;
+  gap: 12px;
+}
+.al-input-total { width: 120px; text-align: right; }
+
+/* Responsive Design for Accounts Payable */
+@media (max-width: 1024px) {
+  .ap-info-blocks {
+    flex-wrap: wrap;
+  }
+  .ap-block-gray, .ap-block-yellow, .ap-payee-block {
+    flex: 1 1 calc(50% - 10px);
+    width: auto;
+  }
+  .al-totals-row {
+    padding-left: 20px;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .ap-content {
+    overflow-y: auto;
+  }
+  .ap-split-area {
+    flex-direction: column;
+    flex: none;
+    height: auto;
+  }
+  .ap-left-panel, .ap-right-panel {
+    flex: none;
+    min-height: 350px;
+  }
+  .ap-block-gray, .ap-block-yellow, .ap-payee-block {
+    flex: 1 1 100%;
+  }
+  .al-filters {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .al-date-group {
+    flex-wrap: wrap;
+  }
+  .ap-left-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ap-notes {
+    width: 100%;
+  }
+  .ap-totals {
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+  .ap-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .ap-top-left,
+  .ap-nav-group,
+  .ap-totals {
+    flex-wrap: wrap;
+  }
+  .ap-title {
+    text-align: left;
+  }
+  .ap-container {
+    height: auto;
+    min-height: calc(100vh - 84px);
+  }
+  .ap-info-blocks {
+    flex-direction: column;
+  }
+  .ap-block-new {
+    justify-content: flex-start;
+    padding: 0;
+  }
+  .al-table-container,
+  .ap-table-wrap {
+    max-width: 100%;
+  }
+}

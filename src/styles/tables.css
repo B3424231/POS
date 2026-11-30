@@ -1,0 +1,122 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Universal Pinned Table Columns (First 2 Columns Sticky on Horizontal Scroll)
+   Condition: Only active when there is a horizontal scrollbar on the table container.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Scroll containers must support smooth horizontal scrolling */
+.table-responsive,
+.products-table-scroll,
+.inv-table-scroll,
+.rep-table-scroll,
+.users-table-container,
+.grid-table-container,
+.ap-table-wrap,
+[class*="-table-scroll"] {
+  overflow-x: auto !important;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure data tables with horizontal scroll use separate border model so sticky borders never clip */
+.has-horizontal-scroll > table,
+.has-horizontal-scroll table,
+table.has-horizontal-scroll {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+/* Default column 1 width per table type */
+table.users-table { --col1-width: 50px; }
+table.inv-table { --col1-width: 44px; }
+table.products-table { --col1-width: 130px; }
+#view-transactions table.products-table { --col1-width: 140px; }
+#view-expenses table.products-table { --col1-width: 120px; }
+table.rl-table { --col1-width: 50px; }
+table.sl-table { --col1-width: 50px; }
+table.rep-table { --col1-width: 50px; }
+table.grid-table { --col1-width: 50px; }
+
+/* Global default fallback for any other table */
+:root {
+  --table-pinned-col1-width: 50px;
+}
+
+/* ==========================================================================
+   PINNED COLUMN 1 (Sticky at left: 0) - CONDITIONAL ON HORIZONTAL SCROLL
+   ========================================================================== */
+.has-horizontal-scroll > table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) th:nth-child(1),
+.has-horizontal-scroll > table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) td:nth-child(1):not([colspan]),
+.has-horizontal-scroll table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) th:nth-child(1),
+.has-horizontal-scroll table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) td:nth-child(1):not([colspan]),
+table.has-horizontal-scroll:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) th:nth-child(1),
+table.has-horizontal-scroll:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) td:nth-child(1):not([colspan]) {
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 5;
+  background-color: #ffffff;
+  background-clip: padding-box;
+}
+
+/* ==========================================================================
+   PINNED COLUMN 2 (Sticky at left: var(--col1-width)) - CONDITIONAL ON HORIZONTAL SCROLL
+   ========================================================================== */
+.has-horizontal-scroll > table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) th:nth-child(2),
+.has-horizontal-scroll > table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) td:nth-child(2):not([colspan]),
+.has-horizontal-scroll table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) th:nth-child(2),
+.has-horizontal-scroll table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) td:nth-child(2):not([colspan]),
+table.has-horizontal-scroll:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) th:nth-child(2),
+table.has-horizontal-scroll:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) td:nth-child(2):not([colspan]) {
+  position: sticky !important;
+  left: var(--col1-width, var(--table-pinned-col1-width, 50px)) !important;
+  z-index: 5;
+  background-color: #ffffff;
+  background-clip: padding-box;
+  box-shadow: 4px 0 6px -2px rgba(15, 23, 42, 0.10);
+  border-right: 1px solid #cbd5e1 !important;
+}
+
+/* ==========================================================================
+   PINNED HEADERS (Top-Left Corner Cells: higher z-index & header background)
+   ========================================================================== */
+.has-horizontal-scroll > table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) thead th:nth-child(1),
+.has-horizontal-scroll table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) thead th:nth-child(1),
+table.has-horizontal-scroll:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) thead th:nth-child(1) {
+  top: 0 !important;
+  z-index: 25 !important;
+  background-color: #f8fafc !important;
+}
+
+.has-horizontal-scroll > table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) thead th:nth-child(2),
+.has-horizontal-scroll table:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) thead th:nth-child(2),
+table.has-horizontal-scroll:not(.sales-receipt__items):not(.cart-table):not(.pos-table):not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) thead th:nth-child(2) {
+  top: 0 !important;
+  z-index: 25 !important;
+  background-color: #f8fafc !important;
+  box-shadow: 4px 0 6px -2px rgba(15, 23, 42, 0.10);
+  border-right: 1px solid #cbd5e1 !important;
+}
+
+/* ==========================================================================
+   HOVER & SELECTED ROW STATES FOR PINNED CELLS
+   ========================================================================== */
+.has-horizontal-scroll table:not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) tbody tr:hover td:nth-child(1):not([colspan]),
+.has-horizontal-scroll table:not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) tbody tr:hover td:nth-child(2):not([colspan]),
+table.has-horizontal-scroll:not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) tbody tr:hover td:nth-child(1):not([colspan]),
+table.has-horizontal-scroll:not(.ar-table):not(.ap-modern-table):not(.ap-unpaid-table) tbody tr:hover td:nth-child(2):not([colspan]) {
+  background-color: #f1f5f9 !important;
+}
+
+.has-horizontal-scroll table:not(.ar-table) tbody tr.transaction-row--selected td:nth-child(1),
+.has-horizontal-scroll table:not(.ar-table) tbody tr.transaction-row--selected td:nth-child(2),
+.has-horizontal-scroll table:not(.ar-table) tbody tr.selected td:nth-child(1),
+.has-horizontal-scroll table:not(.ar-table) tbody tr.selected td:nth-child(2),
+.has-horizontal-scroll table:not(.ar-table) tbody tr[aria-selected="true"] td:nth-child(1),
+.has-horizontal-scroll table:not(.ar-table) tbody tr[aria-selected="true"] td:nth-child(2),
+table.has-horizontal-scroll:not(.ar-table) tbody tr.transaction-row--selected td:nth-child(1),
+table.has-horizontal-scroll:not(.ar-table) tbody tr.transaction-row--selected td:nth-child(2),
+table.has-horizontal-scroll:not(.ar-table) tbody tr.selected td:nth-child(1),
+table.has-horizontal-scroll:not(.ar-table) tbody tr.selected td:nth-child(2),
+table.has-horizontal-scroll:not(.ar-table) tbody tr[aria-selected="true"] td:nth-child(1),
+table.has-horizontal-scroll:not(.ar-table) tbody tr[aria-selected="true"] td:nth-child(2) {
+  background-color: #e2e8f0 !important;
+}

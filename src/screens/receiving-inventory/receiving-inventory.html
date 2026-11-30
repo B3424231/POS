@@ -1,0 +1,514 @@
+<div class="view-panel hidden" id="view-receiving-inventory">
+  <div class="ri-topbar">
+    <div class="ri-tabs" role="tablist" aria-label="Receiving Inventory Tabs">
+      <button class="ri-tab ri-tab--active" id="ri-tab-entry" type="button" data-ri-tab="entry" role="tab" aria-selected="true">Purchase Entry</button>
+      <button class="ri-tab" id="ri-tab-receiving" type="button" data-ri-tab="receiving" role="tab" aria-selected="false">Receiving List</button>
+      <button class="ri-tab" id="ri-tab-suppliers" type="button" data-ri-tab="suppliers" role="tab" aria-selected="false">Supplier List</button>
+    </div>
+    <div class="ri-title">Receiving Inventory</div>
+  </div>
+
+  <div class="ri-content" id="ri-content">
+    <div class="products-controls ri-controls" style="display: flex; gap: 20px; align-items: stretch; justify-content: space-between;">
+      <div class="ri-doc-info" style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 140px; height: 64px; border: 1px solid var(--color-border); border-radius: var(--border-radius-md); background: #f8fafc;">
+        <div class="ri-doc-code" id="ri-doc-code" style="font-size: 16px; font-weight: 900;">RGPOS88</div>
+      </div>
+
+      <div class="ri-field-group" style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="ri-field" style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; height: 28px; padding: 0;">
+          <span class="ri-field-label" style="font-size: 12px; font-weight: 600; min-width: 90px; text-align: right;">Purchase Date:</span>
+          <div class="ri-field-input" style="height: 100%;">
+            <input id="ri-purchase-date" type="date" style="height: 100%; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; width: 130px; font-size: 12px;" />
+          </div>
+        </div>
+        <div class="ri-field" style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; height: 28px; padding: 0;">
+          <span class="ri-field-label" style="font-size: 12px; font-weight: 600; min-width: 90px; text-align: right;">Ctrl No:</span>
+          <div class="ri-field-input" style="height: 100%;">
+            <input id="ri-ctrl-no" type="text" style="height: 100%; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; width: 130px; font-size: 12px;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="ri-action-group" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; justify-content: space-between;">
+        <button class="white-action-btn" id="ri-new-record-btn" type="button" style="background-color:#3b82f6; border-color:#3b82f6; color:#ffffff; height: 28px; font-size: 12px; padding: 0 16px; border-radius: 4px;">
+          + New Record
+        </button>
+        <button class="white-action-btn" id="ri-register-product-btn" type="button" style="background-color:#334155; border-color:#334155; color:#ffffff; height: 28px; font-size: 12px; padding: 0 16px; border-radius: 4px;">
+          + Add Product Row
+        </button>
+      </div>
+
+      <div class="ri-supplier-group" style="display: flex; flex-direction: column; gap: 8px; flex: 1; align-items: flex-end;">
+        <div class="ri-supplier-row" style="display: flex; align-items: center; gap: 8px; height: 28px;">
+          <span class="ri-supplier-label" style="font-size: 12px; font-weight: 600;">Supplier</span>
+          <div class="ri-supplier-input" style="height: 100%;">
+            <input id="ri-supplier-name" type="text" style="height: 100%; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; width: 150px; font-size: 12px;" />
+          </div>
+          <button class="white-action-btn" id="ri-change-supplier-btn" type="button" style="background-color:#3b82f6; border-color:#3b82f6; color:#ffffff; height: 28px; font-size: 12px; padding: 0 12px; border-radius: 4px;">
+            Change Supplier
+          </button>
+        </div>
+        <div class="ri-supplier-row" style="display: flex; align-items: center; gap: 8px; height: 28px; width: 100%; justify-content: flex-start; padding-left: 55px;">
+          <span class="ri-supplier-label" style="font-size: 12px; font-weight: 600;">Terms</span>
+          <div class="ri-supplier-input" style="height: 100%;">
+            <input id="ri-supplier-terms-input" type="text" readonly style="height: 100%; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; width: 150px; font-size: 12px; background:#f8fafc;" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="products-table-wrap panel ri-table-panel" style="margin-bottom: 0;">
+      <div class="products-table-scroll">
+        <table class="products-table ri-table">
+          <thead>
+            <tr>
+              <th class="ri-col-code" data-ri-column="product-code">1) Product Code</th>
+              <th class="ri-col-category" data-ri-column="category">2) Category</th>
+              <th class="ri-col-product" data-ri-column="product">3) Product</th>
+              <th class="ri-col-unit" data-ri-column="unit">Inventory Unit</th>
+              <th class="ri-col-money" data-ri-column="purchase-price">Purchase Price</th>
+              <th class="ri-col-quantity" data-ri-column="quantity">Qty - IN</th>
+              <th class="ri-col-stock" data-ri-column="stock">In Stock</th>
+              <th class="ri-col-money" data-ri-column="line-total">Total</th>
+              <th class="ri-col-action" data-ri-column="actions">Remove</th>
+              <th class="ri-col-money" data-ri-column="new-purchase-price">New Purchase Price</th>
+              <th class="ri-col-markup" data-ri-column="markup">Markup %</th>
+              <th class="ri-col-money" data-ri-column="sales-price">Selling Price / Unit</th>
+              <th class="ri-col-money" data-ri-column="wholesale-price">Wholesale / Unit</th>
+              <th class="ri-col-money ri-col-kilogram" data-ri-column="piece-price">
+                Piece Selling Price
+                <small>Kg products</small>
+              </th>
+              <th class="ri-col-conversion ri-col-kilogram" data-ri-column="kg-per-piece">
+                Kg Deducted / Piece
+                <small>Kg products</small>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="ri-items-body"></tbody>
+        </table>
+        <template id="ri-product-row-template">
+          <tr class="ri-product-row">
+            <td>
+              <input
+                class="rl-input ri-input-code"
+                data-ri-field="product-code"
+                maxlength="40"
+                placeholder="PRD-0001"
+                spellcheck="false"
+                type="text"
+              />
+            </td>
+            <td>
+              <input
+                class="rl-input ri-input-category"
+                data-ri-field="category"
+                placeholder="Category"
+                type="text"
+              />
+            </td>
+            <td>
+              <input
+                class="rl-input ri-input-product"
+                data-ri-field="product"
+                placeholder="Product name"
+                type="text"
+              />
+            </td>
+            <td>
+              <select class="rl-input ri-input-unit" data-ri-field="unit">
+                <option value="piece">Piece</option>
+                <option value="kilogram">Kilogram</option>
+                <option value="meter">Meter</option>
+                <option value="pack">Pack</option>
+                <option value="gallon">Gallon</option>
+              </select>
+            </td>
+            <td>
+              <input class="rl-input ri-input-purchase-price" data-ri-field="purchase-price" min="0" step="0.01" type="number" value="0.00" />
+            </td>
+            <td>
+              <input class="rl-input ri-input-qty" data-ri-field="quantity" min="0" step="0.01" type="number" value="1" />
+            </td>
+            <td class="ri-stock-cell" data-ri-field="stock">0</td>
+            <td>
+              <input class="rl-input ri-input-total" data-ri-field="line-total" readonly type="text" value="0.00" />
+            </td>
+            <td class="ri-row-action">
+              <button aria-label="Remove product row" class="ri-btn-delete" data-ri-action="remove-row" type="button">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4h8v2"></path>
+                  <path d="M19 6l-1 14H6L5 6"></path>
+                  <path d="M10 11v5"></path>
+                  <path d="M14 11v5"></path>
+                </svg>
+              </button>
+            </td>
+            <td>
+              <input class="rl-input ri-input-new-purchase-price" data-ri-field="new-purchase-price" min="0" step="0.01" type="number" value="0.00" />
+            </td>
+            <td>
+              <input class="rl-input ri-input-markup" data-ri-field="markup" min="0" step="0.01" type="number" value="0" />
+            </td>
+            <td>
+              <input class="rl-input ri-input-sales-price" data-ri-field="sales-price" min="0" step="0.01" type="number" value="0.00" />
+            </td>
+            <td>
+              <input class="rl-input ri-input-wholesale-price" data-ri-field="wholesale-price" min="0" step="0.01" type="number" value="0.00" />
+            </td>
+            <td class="ri-kilogram-cell">
+              <input
+                class="rl-input ri-input-piece-price"
+                data-ri-field="piece-price"
+                disabled
+                min="0.01"
+                placeholder="Kg only"
+                step="0.01"
+                type="number"
+              />
+            </td>
+            <td class="ri-kilogram-cell">
+              <input
+                class="rl-input ri-input-kg-per-piece"
+                data-ri-field="kg-per-piece"
+                disabled
+                min="0.001"
+                placeholder="Kg only"
+                step="0.001"
+                type="number"
+              />
+            </td>
+          </tr>
+        </template>
+      </div>
+      <div class="table-footer ri-entry-table-footer" id="ri-entry-table-footer">
+        <span id="ri-entry-entries-info">Showing 0 to 0 of 0 entries</span>
+        <div class="pagination" id="ri-entry-pagination"></div>
+      </div>
+    </div>
+
+    <div class="ri-bottom" style="display: flex; gap: 20px; padding-top: 10px;">
+      <div class="ri-bottom-left" style="display: flex; gap: 40px; justify-content: flex-end; padding-right: 20px; border-right: 1px solid var(--color-border); flex: 1;">
+        <div class="ri-item-count-box" style="display: flex; gap: 8px; align-items: center; align-self: flex-start;">
+          <span style="font-size: 12px; font-weight: 600; color: #475569;">Item Count:</span>
+          <input id="ri-item-count" type="text" readonly style="width: 80px; height: 28px; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; font-size: 12px; text-align: right;" />
+        </div>
+        <div class="ri-totals-grid" style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="ri-total-line" style="display: flex; justify-content: flex-end; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; font-weight: 600; color: #475569;">Total:</span>
+            <input id="ri-total" type="text" readonly style="width: 120px; height: 28px; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; font-size: 12px; text-align: right;" />
+          </div>
+          <div class="ri-total-line" style="display: flex; justify-content: flex-end; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; font-weight: 600; color: #475569;">Other Charges (+):</span>
+            <input id="ri-other-charges" type="number" step="0.01" value="0" style="width: 120px; height: 28px; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; font-size: 12px; text-align: right;" />
+          </div>
+          <div class="ri-total-line" style="display: flex; justify-content: flex-end; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; font-weight: 600; color: #475569;">Other Discount (-):</span>
+            <input id="ri-other-discount" type="number" step="0.01" value="0" style="width: 120px; height: 28px; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; font-size: 12px; text-align: right;" />
+          </div>
+          <div class="ri-total-line ri-total-line--strong" style="display: flex; justify-content: flex-end; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; font-weight: 600; color: #475569;">Total Amount Due:</span>
+            <input id="ri-total-due" type="text" readonly style="width: 120px; height: 28px; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; font-size: 12px; text-align: right;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="ri-bottom-right" style="display: flex; flex-direction: column; gap: 8px; flex: 1; padding-left: 20px;">
+        <div class="ri-pay-row" style="display: flex; align-items: center; gap: 8px; height: 28px;">
+          <span style="font-size: 12px; font-weight: 600; color: #475569; width: 70px;">Payment:</span>
+          <label class="ri-paid-check" style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700;">
+            <input id="ri-paid" type="checkbox" checked style="width: 16px; height: 16px;" />
+            <span>Paid</span>
+          </label>
+        </div>
+        <div class="ri-pay-row" style="display: flex; align-items: center; gap: 8px; height: 28px;">
+          <span style="font-size: 12px; font-weight: 600; color: #475569; width: 70px;">Terms:</span>
+          <div class="ri-terms-wrap" style="display: flex; align-items: center; gap: 4px;">
+            <input id="ri-terms-days" type="number" min="0" value="0" style="width: 60px; height: 28px; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; font-size: 12px; text-align: right;" />
+            <span style="font-size: 12px; font-weight: 600; color: #475569;">Day(s)</span>
+          </div>
+        </div>
+        <div class="ri-pay-row" style="display: flex; align-items: center; gap: 8px; height: 28px;">
+          <span style="font-size: 12px; font-weight: 600; color: #475569; width: 70px;">Due Date:</span>
+          <input id="ri-due-date" type="date" style="width: 130px; height: 28px; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; font-size: 12px;" />
+        </div>
+        <div class="ri-pay-row" style="display: flex; align-items: center; gap: 8px; height: 28px;">
+          <span style="font-size: 12px; font-weight: 600; color: #475569; width: 70px;">Remarks:</span>
+          <input id="ri-remarks" type="text" style="width: 200px; height: 28px; border: 1px solid var(--color-border); border-radius: 4px; padding: 0 8px; font-size: 12px;" />
+        </div>
+        <div class="ri-entry-actions" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <button class="rl-btn-blue" id="ri-save-record-btn" type="button">Save Purchase</button>
+          <button class="ri-btn-delete" id="ri-delete-record-btn" type="button" style="display: none;">
+            <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="width: 14px; height: 14px; margin-right: 4px;">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14H6L5 6"></path>
+              <path d="M10 11v6M14 11v6"></path>
+              <path d="M9 6V4h6v2"></path>
+            </svg>
+            Delete Purchase
+          </button>
+          <button class="rl-btn-white ri-entry-secondary" id="ri-print-entry-btn" type="button">Print Preview</button>
+          <span class="ri-entry-status" id="ri-entry-status">New purchase</span>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="ri-subviews">
+      <div class="ri-subview ri-subview--active" id="ri-subview-receiving" role="tabpanel" aria-labelledby="ri-tab-receiving">
+        <div class="rl-container">
+          <div class="rl-topbar">
+            <div class="rl-top-center">
+              <span class="rl-label-bold text-white">Search Receiving No.</span>
+              <input type="text" placeholder="Receiving No." class="rl-input rl-search-input" id="ri-list-search" />
+            </div>
+            <button class="rl-btn-white" id="ri-list-print" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px; margin-right:4px;"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> Print</button>
+          </div>
+          
+          <div class="rl-filters">
+            <div class="rl-filter-top">
+              <div class="rl-radio-group">
+                <label><input type="radio" name="rl_type" value="All" id="ri-filter-type-all" checked /> All</label>
+                <label><input type="radio" name="rl_type" value="Company" id="ri-filter-type-company" /> Company</label>
+                <label><input type="radio" name="rl_type" value="Individual" id="ri-filter-type-individual" /> Individual</label>
+              </div>
+              
+              <div class="rl-check-group">
+                <div class="rl-check-item">
+                  <span>Paid</span>
+                  <input type="checkbox" id="ri-list-paid-filter" />
+                </div>
+                <div class="rl-check-item">
+                  <span>Over Due</span>
+                  <input type="checkbox" id="ri-list-overdue-filter" />
+                </div>
+                <div class="rl-check-item">
+                  <span>Show Voided</span>
+                  <input type="checkbox" id="ri-list-voided-filter" />
+                </div>
+              </div>
+
+              <div class="rep-date-range-wrap" style="height: 38px;">
+                <div class="rep-input-wrap rep-date-input" style="border: none; margin: 0; background: transparent; flex: 1;">
+                  <input id="ri-list-from" style="border: none; padding: 0 12px; height: 100%; outline: none; background: transparent; width: 100%;" type="date" />
+                </div>
+                <span class="rep-range-separator" style="padding: 0 8px; color: #64748b;">-</span>
+                <div class="rep-input-wrap rep-date-input" style="border: none; margin: 0; background: transparent; flex: 1;">
+                  <input id="ri-list-until" style="border: none; padding: 0 12px; height: 100%; outline: none; background: transparent; width: 100%;" type="date" />
+                </div>
+              </div>
+            </div>
+            
+            <div class="rl-filter-bottom" style="display: flex; gap: 10px; align-items: center;">
+              <input type="text" placeholder="Supplier" class="rl-input rl-customer-input" id="ri-list-supplier" style="flex: 1;" />
+              <button class="rl-btn-blue" id="ri-list-find" type="button" style="height: 32px; font-size: 12px; padding: 0 14px;">Find</button>
+              <button class="rl-btn-white" id="ri-list-clear" type="button" style="height: 32px; font-size: 12px; padding: 0 14px;">Clear</button>
+              <button class="rl-btn-white" id="ri-list-export" type="button" style="height: 32px; font-size: 12px; padding: 0 14px; background:#1e40af; border-color:#1e40af; color:#ffffff;">Export Excel</button>
+            </div>
+          </div>
+
+          <div class="rl-table-container">
+            <table class="rl-table">
+              <thead>
+                <tr>
+                  <th data-ri-sort="created">Created</th>
+                  <th data-ri-sort="purchaseDate">
+                    <div class="rl-th-flex">
+                      <div class="rl-sort-arrows"><span class="rl-arrow-up">↑</span><span class="rl-arrow-down">↓</span></div>
+                      Purchase Date
+                    </div>
+                  </th>
+                  <th data-ri-sort="ctrlNo">
+                    <div class="rl-th-flex">
+                      <div class="rl-sort-arrows"><span class="rl-arrow-up">↑</span><span class="rl-arrow-down">↓</span></div>
+                      Receiving No.
+                    </div>
+                  </th>
+                  <th data-ri-sort="supplier">Supplier</th>
+                  <th>Type</th>
+                  <th>Paid</th>
+                  <th>Due Date</th>
+                  <th>Total</th>
+                  <th></th>
+                  <th>Accounts Payable</th>
+                  <th style="width: 50px; text-align: center;">Edit</th>
+                  <th style="width: 50px; text-align: center;">Delete</th>
+                </tr>
+              </thead>
+              <tbody id="ri-list-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="rl-bottom-bar">
+            <div class="rl-records" id="ri-list-records">0 Records</div>
+            <div class="pagination" id="ri-list-pagination"></div>
+            <div class="rl-total-summary">
+              <span class="rl-bold">Total:</span>
+              <input type="text" value="0.00" class="rl-input rl-input-summary" id="ri-list-total" readonly />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ri-subview" id="ri-subview-suppliers" role="tabpanel" aria-labelledby="ri-tab-suppliers">
+        <div class="sl-container">
+          <div class="sl-topbar">
+            <div class="sl-top-left">
+              <h2 class="sl-title">Supplier Information</h2>
+              <span class="sl-fullname">Full Name : Guest, Walk-In</span>
+            </div>
+            <div class="sl-top-right">
+              <button class="rl-btn-white" id="sl-btn-use-purchase" type="button">Use in Purchase</button>
+              <button class="rl-btn-white" id="sl-btn-export" type="button">Export Excel</button>
+              <button class="rl-btn-white" id="sl-btn-print"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px; margin-right:4px;"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> Print</button>
+            </div>
+          </div>
+
+          <div class="sl-main">
+            <div class="sl-col-form">
+              <div class="sl-form-actions">
+                <button class="rl-btn-blue sl-btn-new" id="sl-btn-new">
+                  <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px; margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  New Record
+                </button>
+                <button class="rl-btn-blue" id="sl-btn-save" style="background:#16a34a; border-color:#16a34a;">
+                  Save
+                </button>
+                <button class="rl-btn-blue" id="sl-btn-delete" style="background:#dc2626; border-color:#dc2626;">
+                  Delete
+                </button>
+              </div>
+              
+              <div class="sl-image-controls">
+                <div class="sl-image-box" id="sl-image-box" style="position:relative; cursor:pointer; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+                  <span id="sl-image-placeholder" style="color:#94a3b8; font-size:11px;">Click to Upload</span>
+                  <img id="sl-image-preview" style="display:none; width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0;" />
+                  <input type="file" id="sl-image-input" accept="image/*" style="display:none;" />
+                </div>
+                <button class="rl-btn-white sl-remove-photo-btn" id="sl-btn-remove-image" type="button">Remove Photo</button>
+              </div>
+              
+              <div class="sl-form-grid">
+                <label class="sl-label">Type:</label>
+                <div class="sl-radio-group">
+                  <label><input type="radio" name="sl-type" value="Company" id="sl-type-company" /> Company</label>
+                  <label><input type="radio" name="sl-type" value="Individual" id="sl-type-individual" checked /> Individual</label>
+                </div>
+                
+                <span></span>
+                <input type="text" class="rl-input" id="sl-input-lastname" placeholder="Last Name / Company" value="Walk-In" />
+                
+                <span></span>
+                <input type="text" class="rl-input" id="sl-input-firstname" placeholder="First Name" value="Guest" />
+                
+                <span></span>
+                <div class="sl-radio-group">
+                  <label><input type="radio" name="sl-gender" value="Male" id="sl-gender-male" checked /> Male</label>
+                  <label><input type="radio" name="sl-gender" value="Female" id="sl-gender-female" /> Female</label>
+                </div>
+
+                <label class="sl-label">Terms:</label>
+                <div class="sl-terms-wrap">
+                  <input type="number" min="0" class="rl-input sl-terms-select" id="sl-input-terms" />
+                  <span>Days</span>
+                </div>
+
+                <label class="sl-label">Status:</label>
+                <select class="rl-input" id="sl-input-status">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+
+                <label class="sl-label">Phone:</label>
+                <input type="text" class="rl-input" id="sl-input-phone" placeholder="Phone no." />
+
+                <label class="sl-label">Tel No.:</label>
+                <input type="text" class="rl-input" id="sl-input-tel" />
+
+                <label class="sl-label">Email:</label>
+                <input type="email" class="rl-input" id="sl-input-email" />
+
+                <label class="sl-label">Address:</label>
+                <input type="text" class="rl-input" id="sl-input-address" />
+
+                <label class="sl-label">City:</label>
+                <input type="text" class="rl-input" id="sl-input-city" />
+
+                <label class="sl-label">Notes:</label>
+                <textarea class="rl-input sl-textarea" id="sl-input-notes"></textarea>
+              </div>
+            </div>
+
+            <div class="sl-col-list">
+              <div class="sl-list-header">
+                <label>Search:</label>
+                <input type="text" class="rl-input sl-search-input" id="sl-search-input" />
+                <button class="rl-btn-blue sl-btn-clear" id="sl-btn-clear">
+                   <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:12px; height:12px; margin-right:4px;"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+                   Clear
+                </button>
+                <span class="sl-list-total" id="sl-list-total">Total: 2 Record's</span>
+              </div>
+              
+              <div class="sl-table-wrap">
+                <table class="sl-table">
+                  <thead>
+                    <tr>
+                      <th data-sl-sort="id">
+                        <div class="rl-th-flex justify-center">
+                          <div class="rl-sort-arrows"><span class="rl-arrow-up">↑</span><span class="rl-arrow-down">↓</span></div>
+                          I.d
+                        </div>
+                      </th>
+                      <th>Type</th>
+                      <th data-sl-sort="name">
+                        <div class="rl-th-flex justify-center">
+                          <div class="rl-sort-arrows"><span class="rl-arrow-up">↑</span><span class="rl-arrow-down">↓</span></div>
+                          Name
+                        </div>
+                      </th>
+                      <th>Gender</th>
+                      <th>Terms</th>
+                      <th>Phone</th>
+                      <th>Tel No.</th>
+                      <th>Email</th>
+                      <th>Address</th>
+                      <th>City</th>
+                      <th>Notes</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sl-table-body">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sl-col-inv">
+              <div class="sl-inv-title">RECEIVING INVENTORY</div>
+              <div class="sl-inv-table-wrap">
+                <table class="sl-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Receiving No.</th>
+                      <th>Payment Mode</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sl-inv-table-body">
+                  </tbody>
+                </table>
+              </div>
+              <div class="sl-inv-bottom">
+                <span>Total:</span>
+                <input type="text" value="0.00" class="rl-input rl-input-summary" id="sl-inv-total" readonly />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,2293 @@
+<!-- Product Modal Overlay (Add / Edit) -->
+  <div class="modal-overlay hidden hardware-modal" id="product-modal">
+    <div class="modal-card product-modal-card">
+      <div class="modal-header">
+        <h3 id="product-modal-title">Add New Product</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="product-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form class="modal-form product-modal-form" id="product-form">
+        <input id="product-edit-id" type="hidden" />
+        <input id="product-modal-image" type="hidden" />
+        <input accept="image/png,image/jpeg,image/webp" id="product-modal-image-file" style="display: none;" type="file" />
+        <div class="form-row product-form-grid product-form-grid--full">
+          <label class="field">
+            <span>Product Name</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                </path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" x2="12" y1="22.08" y2="12"></line>
+              </svg>
+              <input id="product-modal-name" placeholder="e.g. Cement (Holcim)" required="" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two product-identifiers-grid">
+          <label class="field">
+            <span>Product Code</span>
+            <div class="input-shell">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M4 4h6v6H4z"></path>
+                <path d="M14 4h6v6h-6z"></path>
+                <path d="M4 14h6v6H4z"></path>
+                <path d="M14 14h2"></path>
+                <path d="M20 14v2"></path>
+                <path d="M16 18h4v2h-6v-4"></path>
+              </svg>
+              <input
+                id="product-modal-code"
+                maxlength="40"
+                placeholder="e.g. PRD-0001"
+                required=""
+                spellcheck="false"
+                type="text"
+              />
+            </div>
+          </label>
+          <label class="field">
+            <span>Barcode</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <path d="M4 7V5a1 1 0 0 1 1-1h2"></path>
+                <path d="M18 4h2a1 1 0 0 1 1 1v2"></path>
+                <path d="M21 17v2a1 1 0 0 1-1 1h-2"></path>
+                <path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+                <path d="M8 7v10"></path>
+                <path d="M12 7v10"></path>
+                <path d="M16 7v10"></path>
+              </svg>
+              <input id="product-modal-barcode" placeholder="Enter barcode" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Description / Spec</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <line x1="4" x2="20" y1="6" y2="6"></line>
+                <line x1="4" x2="20" y1="12" y2="12"></line>
+                <line x1="4" x2="14" y1="18" y2="18"></line>
+              </svg>
+              <input id="product-modal-desc" placeholder="e.g. 50 kg bag" type="text" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <div class="input-shell input-shell--select">
+              <svg viewbox="0 0 24 24">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <select id="product-modal-category" required="" title="Up/Down: choose a category. Enter: confirm and move down. Left/Right: switch columns.">
+                <option disabled="" hidden="" selected="" value="">Select Category</option>
+                <option value="Cement">Cement</option>
+                <option value="Paint">Paint</option>
+                <option value="Pipes &amp; Fittings">Pipes &amp; Fittings</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Nails &amp; Fasteners">Nails &amp; Fasteners</option>
+                <option value="Tools &amp; Accessories">Tools &amp; Accessories</option>
+                <option value="Abrasives">Abrasives</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Brand</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <path d="M20 7 12 3 4 7l8 4 8-4Z"></path>
+                <path d="M4 7v10l8 4 8-4V7"></path>
+                <path d="M12 11v10"></path>
+              </svg>
+              <input id="product-modal-brand" placeholder="e.g. Colgate, Davies" type="text" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Inventory Unit</span>
+            <div class="input-shell">
+              <input id="product-modal-unit" title="Enter: confirm the unit and move down." list="product-modal-unit-list" placeholder="e.g. Roll, Box, Kilo, Meter, Pack, Piece" required="" type="text" autocomplete="off" />
+              <datalist id="product-modal-unit-list">
+                <option value="Roll">Roll</option>
+                <option value="Box">Box</option>
+                <option value="Kilogram">Kilogram (kg)</option>
+                <option value="Meter">Meter (m)</option>
+                <option value="Pack">Pack</option>
+                <option value="Piece">Piece (pc)</option>
+                <option value="Bag">Bag / Sack</option>
+                <option value="Length">Length</option>
+                <option value="Can">Can</option>
+                <option value="Tin">Tin</option>
+                <option value="Pail">Pail</option>
+                <option value="Gallon">Gallon (gal)</option>
+                <option value="Bundle">Bundle</option>
+                <option value="Set">Set</option>
+                <option value="Sheet">Sheet</option>
+                <option value="Bar">Bar</option>
+                <option value="Pair">Pair</option>
+              </datalist>
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Storage Location</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <input id="product-modal-location" list="product-modal-locations-list" placeholder="e.g. Bodega, Shelf A1, Yard" type="text" />
+              <datalist id="product-modal-locations-list">
+                <option value="Bodega / Main Warehouse"></option>
+                <option value="Retail Shelf A-1"></option>
+                <option value="Retail Shelf A-2"></option>
+                <option value="Retail Shelf B-1"></option>
+                <option value="Backroom Storage"></option>
+                <option value="Yard / Heavy Materials"></option>
+              </datalist>
+            </div>
+          </label>
+          <label class="field">
+            <span>Reorder Alert Level</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <input id="product-modal-reorder" min="0" placeholder="10" step="1" type="number" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span id="product-modal-price-label">Selling Price per Unit (₱)</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <line x1="12" x2="12" y1="1" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              <input id="product-modal-price" min="0.01" placeholder="0.00" required="" step="0.01" type="number" />
+            </div>
+          </label>
+          <label class="field">
+            <span id="product-modal-stock-label">Stock Quantity</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+                <line x1="3" x2="21" y1="9" y2="9"></line>
+                <line x1="9" x2="9" y1="21" y2="9"></line>
+              </svg>
+              <input id="product-modal-stock" min="0" placeholder="0" required="" step="any" type="number" />
+            </div>
+          </label>
+        </div>
+
+        <!-- Universal Dual Selling Unit / Sub-Unit Section -->
+        <div class="form-row product-form-grid product-form-grid--full" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: #0f172a; font-size: 13px;">
+              <input type="checkbox" id="product-modal-has-sub-unit" style="width: 16px; height: 16px; cursor: pointer;" />
+              <span>Enable Sub-Unit / Loose Selling (e.g. Sell per Kilo from a Roll/Box, or per Meter from a Roll)</span>
+            </label>
+            <span style="font-size: 11px; color: #64748b; font-weight: 600;">Hardware Dual Unit</span>
+          </div>
+
+          <div id="product-piece-pricing-row" class="hidden" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px;">
+            <label class="field">
+              <span id="product-modal-sub-unit-label">Sub-Unit Name</span>
+              <div class="input-shell no-icon">
+                <input id="product-modal-sub-unit" list="product-modal-sub-unit-list" placeholder="e.g. Kilo, Meter, Piece" autocomplete="off" />
+                <datalist id="product-modal-sub-unit-list">
+                  <option value="Kilo">Kilo (kg)</option>
+                  <option value="Meter">Meter (m)</option>
+                  <option value="Piece">Piece (pc)</option>
+                  <option value="Foot">Foot (ft)</option>
+                  <option value="Liter">Liter (L)</option>
+                </datalist>
+              </div>
+            </label>
+
+            <label class="field">
+              <span id="product-modal-ratio-label">Sub-units contained in 1 Base Unit</span>
+              <div class="input-shell no-icon">
+                <input id="product-modal-kg-per-piece" min="0.001" placeholder="e.g. 25 (if 25 kg per roll)" step="any" type="number" />
+              </div>
+            </label>
+
+            <label class="field">
+              <span id="product-modal-sub-price-label">Selling Price per Sub-Unit (₱)</span>
+              <div class="input-shell no-icon">
+                <input id="product-modal-piece-price" min="0.01" placeholder="0.00" step="any" type="number" />
+              </div>
+            </label>
+
+            <div style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 6px 10px; font-size: 12px; margin-top: 4px;">
+              <span style="color: #166534; font-weight: 600;">
+                💡 Sub-Unit Profit Preview:
+                <strong id="product-modal-sub-profit" style="color: #15803d; font-size: 13px;">₱0.00</strong>
+                <span id="product-modal-sub-markup" style="color: #475569; font-size: 11px;">(0% markup)</span>
+              </span>
+              <span style="color: #64748b; font-size: 11px;">
+                Selling loose deducts exact proportional quantity from main stock.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row product-form-grid product-form-grid--three product-metrics-grid">
+          <label class="field">
+            <span id="product-modal-wholesale-label">Cost / Wholesale Price (₱)</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <line x1="12" x2="12" y1="1" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              <input id="product-modal-wholesale" min="0" placeholder="0.00" step="any" type="number" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Markup %</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <line x1="19" x2="5" y1="5" y2="19"></line>
+                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+              <input id="product-modal-markup" min="0" placeholder="0.00" step="any" type="number" title="Enter markup % to auto-calculate price" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Estimated Profit per Unit (₱)</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <path d="M3 17 9 11l4 4 8-8"></path>
+                <path d="M14 7h7v7"></path>
+              </svg>
+              <input id="product-modal-profit" min="0" placeholder="0.00" readonly="" step="any" type="number" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--full">
+          <label class="field">
+            <span>Product Image</span>
+            <div class="logo-upload-wrap" style="display: flex; gap: 16px; align-items: center; margin-top: 8px;">
+              <div class="logo-preview" id="product-modal-image-preview"
+                style="width: 72px; height: 72px; border: 2px dashed #cbd5e1; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #f8fafc; overflow: hidden; transition: border-color 0.2s;">
+                <svg fill="none" stroke="#94a3b8" stroke-width="1.5" style="width: 32px; height: 32px;"
+                  viewbox="0 0 24 24">
+                  <rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <div class="logo-actions" style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="hw-action-btn hw-upload-btn" id="product-image-upload-btn" type="button">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"
+                    viewbox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" x2="12" y1="3" y2="15"></line>
+                  </svg>
+                  Upload Image
+                </button>
+                <button class="hw-action-btn hw-remove-btn" id="product-image-remove-btn" type="button">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"
+                    viewbox="0 0 24 24">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" x2="10" y1="11" y2="17"></line>
+                    <line x1="14" x2="14" y1="11" y2="17"></line>
+                  </svg>
+                  Remove
+                </button>
+              </div>
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="product-modal-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Expense Modal Overlay (Add / Edit) -->
+  <div class="modal-overlay hidden hardware-modal" id="expense-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="expense-modal-title">Add Expense</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="expense-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form class="modal-form" id="expense-form">
+        <input id="expense-edit-id" type="hidden" />
+        <div class="form-row">
+          <label class="field">
+            <span>Date</span>
+            <div class="input-shell no-icon">
+              <input id="expense-modal-date" required="" type="date" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Amount</span>
+            <div class="input-shell no-icon">
+              <input id="expense-modal-amount" min="0" placeholder="0.00" required="" step="0.01" type="number" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Category</span>
+            <div class="input-shell no-icon">
+              <input id="expense-modal-category" list="expense-category-options" placeholder="e.g. Delivery, Utilities" required="" type="text" />
+              <datalist id="expense-category-options">
+                <option value="Delivery"></option>
+                <option value="Utilities"></option>
+                <option value="Supplies"></option>
+                <option value="Rent"></option>
+                <option value="Payroll"></option>
+                <option value="Maintenance"></option>
+                <option value="Transportation"></option>
+                <option value="Miscellaneous"></option>
+              </datalist>
+            </div>
+          </label>
+          <label class="field">
+            <span>Payment Method</span>
+            <div class="input-shell input-shell--select no-icon">
+              <select id="expense-modal-payment"></select>
+            </div>
+          </label>
+        </div>
+        <div class="form-row" style="grid-template-columns: 1fr;">
+          <label class="field">
+            <span>Description</span>
+            <div class="input-shell no-icon">
+              <input id="expense-modal-description" placeholder="What was this expense for?" required="" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Reference No.</span>
+            <div class="input-shell no-icon">
+              <input id="expense-modal-reference" placeholder="Receipt / OR / Ref no." type="text" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <div class="input-shell input-shell--select no-icon">
+              <select id="expense-modal-status">
+                <option value="Paid">Paid</option>
+                <option value="Unpaid">Unpaid</option>
+              </select>
+            </div>
+          </label>
+        </div>
+        <div class="form-row" style="grid-template-columns: 1fr;">
+          <label class="field">
+            <span>Notes</span>
+            <div class="input-shell no-icon">
+              <input id="expense-modal-notes" placeholder="Optional notes" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="expense-modal-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- User Modal Overlay (Add / Edit) -->
+  <div class="modal-overlay hidden" id="user-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="user-modal-title">Add New User</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="user-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form class="modal-form" id="user-form">
+        <input id="user-edit-id" type="hidden" />
+        <div class="form-row">
+          <label class="field">
+            <span>Full Name</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input id="user-modal-fullname" placeholder="Full name" required="" type="text" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <rect height="16" rx="2" width="20" x="2" y="4"></rect>
+                <path d="m22 7-10 7L2 7"></path>
+              </svg>
+              <input autocomplete="email" id="user-modal-username" placeholder="name@example.com" required="" type="email" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Role</span>
+            <div class="input-shell input-shell--select">
+              <select id="user-modal-role">
+                <option value="Admin">Admin</option>
+                <option value="Cashier">Cashier</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <div class="input-shell input-shell--select">
+              <select id="user-modal-status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Contact Number</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.59 2.61a2 2 0 0 1-.45 2.11L8 9.69a16 16 0 0 0 6.31 6.31l1.25-1.25a2 2 0 0 1 2.11-.45c.84.27 1.71.47 2.61.59A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <input autocomplete="tel" id="user-modal-contact" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="11-digit phone number" title="Enter exactly 11 digits" type="text" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="input-shell input-shell--password">
+              <svg viewbox="0 0 24 24">
+                <rect height="10" rx="1.8" width="14" x="5" y="10"></rect>
+                <path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path>
+              </svg>
+              <input autocomplete="new-password" id="user-modal-password" minlength="8" placeholder="Enter initial password" type="password" />
+              <button aria-label="Show password" aria-pressed="false" class="modal-password-toggle" data-password-toggle="user-modal-password" type="button">
+                <svg aria-hidden="true" viewbox="0 0 24 24">
+                  <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="user-modal-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Stock Adjustment Modal -->
+  <div class="modal-overlay hidden" id="stock-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="stock-modal-title">Adjust Stock</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="stock-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form class="modal-form" id="stock-form">
+        <input id="stock-modal-type" type="hidden" />
+        <div class="form-row" style="grid-template-columns: 1fr;">
+          <label class="field">
+            <span>Product</span>
+            <div class="input-shell input-shell--select">
+              <select id="stock-modal-product" required="">
+                <option value="">Select Product</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row" style="grid-template-columns: 1fr;">
+          <label class="field">
+            <span id="stock-modal-qty-label">Quantity</span>
+            <div class="input-shell">
+              <input id="stock-modal-qty" min="0" placeholder="Enter quantity" required="" step="0.000001" type="number" />
+            </div>
+          </label>
+        </div>
+        <div id="stock-out-options" hidden>
+          <label class="field">
+            <span>Stock Out reason</span>
+            <div class="input-shell input-shell--select">
+              <select id="stock-out-reason">
+                <option value="">General stock out</option>
+                <option value="record-expense">Internal use — record expense</option>
+                <option value="already-expensed">Internal use — already expensed</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+          <output id="stock-out-expense-preview" aria-live="polite"></output>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="stock-modal-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" id="stock-modal-save" type="submit">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Receipt Modal Overlay -->
+  <div class="modal-overlay hidden" id="receipt-modal">
+    <div class="modal-card receipt-card" style="max-width: 750px; padding: 0;">
+      <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0; font-size: 16px;">Receipt Preview</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="receipt-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="receipt-preview">
+        <div class="receipt-content sales-receipt-host" id="receipt-content">
+          <!-- Receipt HTML injected by JS -->
+        </div>
+      </div>
+      <div class="modal-footer"
+        style="padding: 15px 20px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="modal-btn modal-btn--cancel" id="receipt-modal-cancel" type="button">Close</button>
+        <button class="modal-btn modal-btn--save" id="receipt-modal-print"
+          style="background-color: #3b82f6; color: white; border: none;" type="button">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+  <!-- All Transactions Modal -->
+  <div class="modal-overlay hidden" id="all-transactions-modal">
+    <div class="modal-card" style="max-width: 900px; padding: 0;">
+      <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0; font-size: 16px;">All Recent Transactions</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="all-transactions-modal-close"
+          type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="all-transactions-modal-body"
+        style="padding: 20px; max-height: 70vh; overflow-y: auto;">
+      </div>
+    </div>
+  </div>
+  <!-- All Low Stock Items Modal -->
+  <div class="modal-overlay hidden" id="all-low-stock-modal">
+    <div class="modal-card" style="max-width: 900px; padding: 0;">
+      <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0; font-size: 16px;">All Low Stock Items</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="all-low-stock-modal-close"
+          type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="all-low-stock-modal-body" style="padding: 20px; max-height: 70vh; overflow-y: auto;">
+      </div>
+    </div>
+  </div>
+  <!-- Checkout Modal -->
+  <div class="modal-overlay hidden" id="checkout-modal">
+    <div class="modal-card receipt-card" style="max-width: 750px;">
+      <div class="modal-header">
+        <h3>Checkout</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="checkout-modal-close"
+          type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="padding: 20px; text-align: center;">
+        <div class="receipt-content sales-receipt-host" id="checkout-receipt-content"></div>
+        <div class="modal-footer"
+          style="display: flex; flex-direction: column; gap: 10px; border-top: none; padding: 0;">
+          <button class="modal-btn modal-btn--cancel" id="checkout-print-receipt-btn"
+            style="width: 100%; font-size: 16px; padding: 12px; background-color: #3b82f6; border: none; color: white;"
+            type="button">Print Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- All Stock Movements Modal -->
+  <div class="modal-overlay hidden" id="all-movements-modal">
+    <div class="modal-card" style="max-width: 600px; padding: 0;">
+      <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0; font-size: 16px;">All Recent Stock Movements</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="all-movements-modal-close"
+          type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="all-movements-modal-body" style="padding: 20px; max-height: 70vh; overflow-y: auto;">
+      </div>
+    </div>
+  </div>
+  <!-- All Reports Modal -->
+  <div class="modal-overlay hidden" id="all-reports-modal">
+    <div class="modal-card" style="max-width: 900px; padding: 0;">
+      <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0; font-size: 16px;">All Recent Sales Reports</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="all-reports-modal-close"
+          type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="all-reports-modal-body" style="padding: 20px; max-height: 70vh; overflow-y: auto;">
+      </div>
+    </div>
+  </div>
+  <!-- Logout Modal -->
+  <div class="modal-overlay hidden" id="logout-modal">
+    <div class="modal-card" style="max-width: 400px; padding: 20px; text-align: center;">
+      <div style="margin-bottom: 20px;">
+        <svg aria-hidden="true"
+          style="width: 48px; height: 48px; stroke: #f43f5e; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto;"
+          viewbox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" x2="9" y1="12" y2="12"></line>
+        </svg>
+      </div>
+      <h3 style="font-size: 20px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">Confirm Logout</h3>
+      <p style="color: #64748b; font-size: 14px; margin-bottom: 24px;">Are you sure you want to log out of the system?
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button class="modal-btn modal-btn--cancel" id="logout-modal-cancel"
+          style="flex: 1;"
+          type="button">Cancel</button>
+        <button class="modal-btn modal-btn--save" id="confirm-logout-btn"
+          style="flex: 1; background-color: #f43f5e; color: white; border: none;" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay hidden" id="forgot-password-modal">
+    <div class="modal-card" style="max-width: 400px; padding: 0;">
+      <div class="modal-header" style="padding: 20px; border-bottom: 1px solid #e2e8f0; border-radius: 12px 12px 0 0;">
+        <h3 style="margin: 0; font-size: 18px;">Reset Password</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="forgot-password-modal-close"
+          type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="forgot-password-form" style="padding: 20px;">
+        <p id="security-recovery-message"
+          style="margin: 0 0 15px; color: #475569; font-size: 13px; line-height: 1.5;">
+          Enter your account email and the private recovery code you saved from Profile. The code works once. If you have no code, an Admin can reset your password from Users.
+        </p>
+        <div id="forgot-account-fields">
+          <label class="profile-field" for="forgot-email">Account Email
+            <input id="forgot-email" autocomplete="username" type="email" required placeholder="Your account email" />
+          </label>
+          <label class="profile-field" for="forgot-recovery-code">Personal Recovery Code
+            <input id="forgot-recovery-code" autocomplete="off" spellcheck="false" type="password" required placeholder="Code saved from Profile" />
+          </label>
+        </div>
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label for="forgot-new-password" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #475569;">New
+            Password</label>
+          <input id="forgot-new-password" autocomplete="new-password" minlength="8" placeholder="Minimum 8 characters" required=""
+            style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; font-size: 14px; color: #0f172a;"
+            type="password" />
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #475569;">Re-enter
+            Password</label>
+          <input id="forgot-reenter-password" autocomplete="new-password" minlength="8" placeholder="Re-enter new password" required=""
+            style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; font-size: 14px; color: #0f172a;"
+            type="password" />
+        </div>
+        <button class="modal-btn modal-btn--save"
+          style="width: 100%; padding: 12px; background-color: #3b82f6; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;"
+          type="submit">Reset
+          Password</button>
+      </form>
+    </div>
+  </div>
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay hidden" id="product-detail-modal">
+    <div class="modal-card" style="max-width: 500px; padding: 0;">
+      <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 id="product-detail-title" style="margin: 0; font-size: 18px;">Product Details</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="product-detail-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="product-detail-modal-body" style="padding: 20px;">
+        <!-- Content injected by JS -->
+      </div>
+      <div class="modal-footer" style="padding: 15px 20px; border-top: 1px solid #e2e8f0;">
+        <button class="modal-btn modal-btn--cancel" id="product-detail-modal-cancel" type="button">Close</button>
+        <button class="modal-btn modal-btn--save" id="product-detail-add-btn" type="button" style="background-color: #f97316;">
+          <svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 18px; height: 18px;">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Barcode Print Modal -->
+  <div class="modal-overlay hidden" id="barcode-print-modal">
+    <div class="modal-card" style="max-width: 500px; padding: 0;">
+      <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0; font-size: 18px;">Print Barcode</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="barcode-print-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="barcode-print-modal-body" style="padding: 20px;">
+        <div class="form-row" style="margin-bottom: 16px;">
+          <label class="field">
+            <span>Product Name</span>
+            <div class="input-shell">
+              <input id="barcode-product-name" type="text" disabled style="background: #f8fafc;" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row" style="margin-bottom: 16px;">
+          <label class="field">
+            <span>Barcode</span>
+            <div class="input-shell">
+              <input id="barcode-value" type="text" disabled style="background: #f8fafc;" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row" style="margin-bottom: 16px;">
+          <label class="field">
+            <span>Quantity to Print</span>
+            <div class="input-shell">
+              <input id="barcode-print-quantity" type="number" min="1" value="1" />
+            </div>
+          </label>
+        </div>
+        <div id="barcode-preview-container" style="background: white; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center;">
+          <canvas id="barcode-preview-canvas"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding: 15px 20px; border-top: 1px solid #e2e8f0;">
+        <button class="modal-btn modal-btn--cancel" id="barcode-print-modal-cancel" type="button">Close</button>
+        <button class="modal-btn modal-btn--save" id="barcode-print-btn" type="button" style="background-color: #3b82f6;">
+          <svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 18px; height: 18px;">
+            <path d="M6 9V2h12v7"></path>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect height="4" width="12" x="6" y="14"></rect>
+          </svg>
+          Print Barcode
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Supplier Select Modal -->
+  <div class="modal-overlay hidden" id="supplier-select-modal">
+    <div class="modal-card" style="max-width: 600px; padding: 0;">
+      <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0; font-size: 18px;">Select Supplier</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="supplier-select-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" style="padding: 20px;">
+        <div style="margin-bottom: 15px;">
+          <input type="text" id="supplier-select-search" class="rl-input" placeholder="Search supplier..." style="width: 100%; box-sizing: border-box;" />
+        </div>
+        <div style="max-height: 400px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px;">
+          <table class="rl-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead style="background: #f8fafc; position: sticky; top: 0;">
+              <tr>
+                <th style="padding: 10px; border-bottom: 1px solid #e2e8f0;">ID</th>
+                <th style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Name</th>
+                <th style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Type</th>
+                <th style="padding: 10px; border-bottom: 1px solid #e2e8f0;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="supplier-select-tbody">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete All Business Data Confirmation Modal -->
+  <div
+    aria-hidden="true"
+    aria-labelledby="delete-data-confirm-title"
+    aria-modal="true"
+    class="modal-overlay hidden"
+    id="delete-data-confirm-modal"
+    role="dialog"
+  >
+    <div class="modal-card delete-data-confirm-card">
+      <div class="modal-header">
+        <h3 id="delete-data-confirm-title">Delete All Business Data?</h3>
+        <button
+          aria-label="Cancel data deletion"
+          class="modal-close-btn"
+          id="delete-data-confirm-close"
+          type="button"
+        >
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form class="modal-form delete-data-confirm-form" id="delete-data-confirm-form">
+        <div class="delete-data-confirm-warning">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+            <path d="M10.3 2.9 1.8 17a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 2.9a2 2 0 0 0-3.4 0z"></path>
+          </svg>
+          <div>
+            <strong>This action permanently clears operational records.</strong>
+            <p>
+              Products, inventory, sales, receiving, accounting, expenses, and activity
+              history will be deleted. User accounts, Settings, and the device license
+              will be kept. A recovery backup is saved in Documents first.
+            </p>
+          </div>
+        </div>
+        <label class="delete-data-confirm-field" for="delete-data-confirm-input">
+          <span>Type <strong>DELETE ALL DATA</strong> to confirm</span>
+          <input
+            autocomplete="off"
+            id="delete-data-confirm-input"
+            spellcheck="false"
+            type="text"
+          />
+        </label>
+        <p aria-live="polite" class="delete-data-confirm-hint" id="delete-data-confirm-hint">
+          The delete button unlocks only when the confirmation text matches exactly.
+        </p>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="delete-data-confirm-cancel" type="button">
+            Cancel
+          </button>
+          <button
+            class="modal-btn delete-data-confirm-submit"
+            disabled
+            id="delete-data-confirm-submit"
+            type="submit"
+          >
+            Delete All Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Modal (Add / Edit) -->
+  <div class="modal-overlay hidden hardware-modal" id="customer-modal">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 id="customer-modal-title">Add New Customer</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="customer-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="customer-form">
+        <input id="customer-edit-id" type="hidden" />
+        <div class="form-row">
+          <label class="field">
+            <span>Customer Full Name *</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <input id="customer-modal-name" placeholder="e.g. Juan Dela Cruz" required="" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Phone Number</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <input id="customer-modal-phone" placeholder="09xxxxxxxxx" type="text" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Credit Limit (₱)</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><line x1="12" x2="12" y1="1" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <input id="customer-modal-credit-limit" min="0" placeholder="0.00" step="0.01" type="number" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Delivery / Billing Address</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <input id="customer-modal-address" placeholder="e.g. Purok 4, Tagum City" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Loyalty Points Balance</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <input id="customer-modal-points" min="0" placeholder="0" step="1" type="number" value="0" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Notes</span>
+            <div class="input-shell">
+              <input id="customer-modal-notes" placeholder="Special terms or contractor note" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="customer-modal-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Senior Citizen / PWD Statutory Discount Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="senior-pwd-modal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>Senior / PWD Statutory Discount</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="senior-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="senior-pwd-form">
+        <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px; margin-bottom:14px; font-size:12.5px; color:#1e40af; line-height:1.4;">
+          <strong>Republic Act 9994 / 10754:</strong> Removes 12% VAT (VAT-Exempt Sales), then applies a 20% statutory discount on the net amount.
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Senior / PWD ID Number *</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="15" y1="8" x2="17" y2="8"></line><line x1="15" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+              <input id="senior-modal-id-no" placeholder="e.g. OSCA-2024-8199 / PWD-4819" required="" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Cardholder Full Name *</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <input id="senior-modal-name" placeholder="e.g. Juanita Santos" required="" type="text" />
+            </div>
+          </label>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-bottom:16px; font-size:13px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:#64748b;">
+            <span>Current Subtotal:</span>
+            <strong id="senior-calc-subtotal">₱ 0.00</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:#0284c7;">
+            <span>Less: 12% Backout VAT:</span>
+            <span id="senior-calc-vat-backout">-₱ 0.00</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:#64748b;">
+            <span>Net VAT-Exempt Amount:</span>
+            <strong id="senior-calc-vat-exempt">₱ 0.00</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:#16a34a;">
+            <span>Less: 20% Statutory Discount:</span>
+            <strong id="senior-calc-discount">-₱ 0.00</strong>
+          </div>
+          <div style="border-top:1px dashed #cbd5e1; margin:6px 0; padding-top:6px; display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
+            <span>Total Discount to Deduct:</span>
+            <span id="senior-calc-total-savings" style="color:#dc2626;">-₱ 0.00</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="senior-modal-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" id="senior-modal-apply-btn" type="submit" style="background-color: #0284c7;">Apply Statutory Discount</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Line Item Discount & Price Override Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="item-discount-override-modal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3>Item Price &amp; Discount</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="item-discount-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="item-discount-override-form">
+        <input id="item-discount-row-index" type="hidden" />
+        <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:12px;">
+          <strong id="item-discount-prod-name" style="font-size:14px; color:#0f172a;">Product Name</strong>
+          <div style="display:flex; justify-content:space-between; margin-top:4px; font-size:12px; color:#64748b;">
+            <span>Standard Price: <strong id="item-discount-std-price">₱ 0.00</strong></span>
+            <span>Quantity: <strong id="item-discount-prod-qty">1</strong></span>
+          </div>
+        </div>
+        <!-- Price Override Field -->
+        <div class="form-row">
+          <label class="field">
+            <span>Direct Price Override per Unit (₱)</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><line x1="12" x2="12" y1="1" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <input id="item-override-price" min="0" placeholder="Leave empty for standard price" step="0.01" type="number" />
+            </div>
+          </label>
+        </div>
+        <!-- Item Discount Field -->
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Discount Type</span>
+            <div class="input-shell input-shell--select">
+              <select id="item-discount-type">
+                <option value="amount">Fixed Peso (₱)</option>
+                <option value="percent">Percentage (%)</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+          <label class="field">
+            <span>Discount Value</span>
+            <div class="input-shell">
+              <input id="item-discount-value" min="0" placeholder="0" step="0.01" type="number" value="0" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Reason (required for price override)</span>
+            <div class="input-shell">
+              <input id="item-override-reason" placeholder="e.g. Price Match, Damaged packaging, Manager special" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer" style="display:flex; justify-content:space-between;">
+          <button class="modal-btn" id="item-discount-reset-btn" type="button" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5;">
+            Reset to Standard
+          </button>
+          <div style="display:flex; gap:8px;">
+            <button class="modal-btn modal-btn--cancel" id="item-discount-cancel" type="button">Cancel</button>
+            <button class="modal-btn modal-btn--save" id="item-discount-apply-btn" type="submit">Apply</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cash Drawer Float Modal (Pay In / Pay Out) -->
+  <div class="modal-overlay hidden hardware-modal" id="cash-drawer-float-modal">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3>Cash Drawer Float (Pay In / Pay Out)</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="drawer-float-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="cash-drawer-float-form">
+        <div class="form-row">
+          <label class="field">
+            <span>Transaction Type *</span>
+            <div class="input-shell input-shell--select">
+              <select id="drawer-float-type" required="">
+                <option value="Pay In">Pay In (Add Change / Cash In)</option>
+                <option value="Pay Out">Pay Out (Petty Cash / Payout Expense)</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Amount (₱) *</span>
+            <div class="input-shell">
+              <span style="position: absolute; left: 14px; font-weight: 700; color: #64748b; font-size: 15px; pointer-events: none; user-select: none; z-index: 2;">₱</span>
+              <input id="drawer-float-amount" min="0.01" placeholder="0.00" required="" step="any" type="number" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Reason / Category *</span>
+            <div class="input-shell">
+              <input id="drawer-float-reason" list="drawer-float-reasons-list" placeholder="Select or type reason" required="" type="text" />
+              <datalist id="drawer-float-reasons-list">
+                <option value="Shift Opening Change Float"></option>
+                <option value="Owner Cash Injection"></option>
+                <option value="Mid-day Change Replenishment"></option>
+                <option value="Store Cleaning &amp; Supplies"></option>
+                <option value="Delivery Vehicle Gas / Fare"></option>
+                <option value="Emergency Repairs &amp; Maintenance"></option>
+                <option value="Cash Drop to Main Safe"></option>
+                <option value="Supplier Cash Payment"></option>
+              </datalist>
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Authorized By</span>
+            <div class="input-shell">
+              <svg viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <input id="drawer-float-auth" placeholder="Manager or Supervisor" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Notes / Reference</span>
+            <div class="input-shell">
+              <input id="drawer-float-notes" placeholder="Receipt or invoice reference..." type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="drawer-float-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit" style="background-color: #0284c7;">Record Drawer Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Open Shift Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="shift-open-modal">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3>Open Cashier Shift</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="shift-open-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="shift-open-form">
+        <span id="shift-open-cashier-name" style="display: none;">-</span>
+        <div class="form-row">
+          <label class="field">
+            <span>Cashier Name *</span>
+            <div class="input-shell">
+              <svg aria-hidden="true" viewBox="0 0 24 24" style="pointer-events: none;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <input id="shift-open-cashier-input" list="shift-open-cashier-list" placeholder="Select or type cashier name" required="" type="text" autocomplete="off" />
+              <datalist id="shift-open-cashier-list"></datalist>
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Starting Float in Drawer (₱) *</span>
+            <div class="input-shell">
+              <span style="position: absolute; left: 14px; font-weight: 700; color: #64748b; font-size: 15px; pointer-events: none; user-select: none; z-index: 2;">₱</span>
+              <input id="shift-open-float-input" min="0" placeholder="1000.00" required="" step="any" type="number" value="1000.00" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Opening Remarks</span>
+            <div class="input-shell no-icon">
+              <input id="shift-open-notes" placeholder="e.g. Register 1 Morning Shift" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="shift-open-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit" style="background-color: #10b981;">Start Shift</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shift Closeout & Z-Reading Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="shift-close-modal">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3>End of Shift: Cash Close-Out (Z-Reading)</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="shift-close-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="shift-close-form">
+        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-bottom:14px;">
+          <div style="background:#f8fafc; padding:10px; border-radius:6px; border:1px solid #e2e8f0; font-size:12px;">
+            <span style="color:#64748b;">Starting Float:</span>
+            <strong id="shift-close-float" style="display:block; font-size:15px; color:#0f172a;">₱ 0.00</strong>
+          </div>
+          <div style="background:#f0fdf4; padding:10px; border-radius:6px; border:1px solid #bbf7d0; font-size:12px;">
+            <span style="color:#16a34a;">Cash Sales (+):</span>
+            <strong id="shift-close-cash-sales" style="display:block; font-size:15px; color:#16a34a;">₱ 0.00</strong>
+          </div>
+          <div style="background:#f0f9ff; padding:10px; border-radius:6px; border:1px solid #bae6fd; font-size:12px;">
+            <span style="color:#0284c7;">Pay In (+):</span>
+            <strong id="shift-close-payins" style="display:block; font-size:15px; color:#0284c7;">₱ 0.00</strong>
+          </div>
+          <div style="background:#fff7ed; padding:10px; border-radius:6px; border:1px solid #fed7aa; font-size:12px;">
+            <span style="color:#ea580c;">Pay Out (-):</span>
+            <strong id="shift-close-payouts" style="display:block; font-size:15px; color:#ea580c;">₱ 0.00</strong>
+          </div>
+        </div>
+
+        <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:8px; padding:12px 16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span style="font-size:12px; font-weight:700; color:#4338ca; text-transform:uppercase;">System Expected Cash</span>
+            <div style="font-size:20px; font-weight:800; color:#1e40af;" id="shift-close-expected">₱ 0.00</div>
+          </div>
+          <div style="text-align:right; font-size:12px; color:#64748b;">
+            Non-Cash: <strong id="shift-close-noncash">₱ 0.00</strong>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Actual Physical Cash Counted (₱) *</span>
+            <div class="input-shell">
+              <span style="position: absolute; left: 14px; font-weight: 700; color: #64748b; font-size: 15px; pointer-events: none; user-select: none; z-index: 2;">₱</span>
+              <input id="shift-close-counted" min="0" placeholder="Count and enter total cash in drawer" required="" step="any" type="number" />
+            </div>
+          </label>
+        </div>
+
+        <!-- Live Variance Result -->
+        <div id="shift-close-variance-banner" style="padding:10px 14px; border-radius:8px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #cbd5e1;">
+          <span style="font-size:13px; font-weight:600; color:#475569;">Variance (Over / Short):</span>
+          <strong id="shift-close-variance-badge" style="font-size:15px; color:#475569;">₱ 0.00</strong>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Cashier Closeout Remarks</span>
+            <div class="input-shell no-icon">
+              <input id="shift-close-notes" placeholder="Explain any variance or drawer hand-over notes..." type="text" />
+            </div>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="shift-close-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit" style="background-color: #dc2626;">Close Shift &amp; Print Z-Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Z-Report Thermal Slip Preview Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="z-report-preview-modal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>Z-Reading Report Slip</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="z-report-close-btn" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="padding: 16px; max-height: 520px; overflow-y: auto;">
+        <div id="z-report-paper-container" style="background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px; font-family: monospace; font-size: 12px;">
+          <!-- Rendered slip content -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn modal-btn--cancel" id="z-report-dismiss-btn" type="button">Close</button>
+        <button class="modal-btn modal-btn--save" id="z-report-print-btn" type="button" style="background-color: #0284c7;">Print Z-Report Slip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Shift Record Modal (Admin Only) -->
+  <div class="modal-overlay hidden hardware-modal" id="shift-edit-modal">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: none; stroke: #2563eb; stroke-width: 2;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <h3 style="margin: 0; font-size: 16px;">Edit Shift Record <span style="font-size: 11px; background: #eff6ff; color: #2563eb; padding: 2px 8px; border-radius: 9999px; font-weight: 700; margin-left: 6px;">Admin Only</span></h3>
+        </div>
+        <button aria-label="Close modal" class="modal-close-btn" id="shift-edit-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="shift-edit-form">
+        <input type="hidden" id="shift-edit-id" />
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:10px 14px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:12px; font-size:13px;">
+          <div>Shift ID: <strong id="shift-edit-id-display" style="font-family: monospace; color:#0f172a;">-</strong></div>
+          <span id="shift-edit-current-status-badge" class="shift-status-badge shift-status-badge--closed">Closed</span>
+        </div>
+
+        <div class="form-row" style="margin-bottom:10px;">
+          <label class="field" style="width: 100%;">
+            <span>Cashier Name *</span>
+            <div class="input-shell">
+              <input id="shift-edit-cashier" type="text" required placeholder="Cashier full name" />
+            </div>
+          </label>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+          <label class="field">
+            <span>Opened At *</span>
+            <div class="input-shell">
+              <input id="shift-edit-opened-at" type="datetime-local" required />
+            </div>
+          </label>
+          <label class="field">
+            <span>Closed At</span>
+            <div class="input-shell">
+              <input id="shift-edit-closed-at" type="datetime-local" />
+            </div>
+          </label>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+          <label class="field">
+            <span>Starting Float (₱) *</span>
+            <div class="input-shell">
+              <input id="shift-edit-starting-float" type="number" step="0.01" min="0" required />
+            </div>
+          </label>
+          <label class="field">
+            <span>Cash Sales (₱) *</span>
+            <div class="input-shell">
+              <input id="shift-edit-cash-sales" type="number" step="0.01" min="0" required />
+            </div>
+          </label>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+          <label class="field">
+            <span>Status *</span>
+            <div class="input-shell">
+              <select id="shift-edit-status" style="width: 100%; border: none; outline: none; background: transparent; font-size: 13px;">
+                <option value="Open">Open</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+          </label>
+          <label class="field">
+            <span>Counted Cash (₱)</span>
+            <div class="input-shell">
+              <input id="shift-edit-counted-cash" type="number" step="0.01" min="0" placeholder="0.00" />
+            </div>
+          </label>
+        </div>
+
+        <!-- Live Recalculation Preview -->
+        <div style="background:#f1f5f9; padding:10px 14px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+          <div>
+            <span style="color:#64748b;">Expected Cash:</span>
+            <strong id="shift-edit-expected-preview" style="display:block; font-size:14px; color:#0f172a;">₱ 0.00</strong>
+          </div>
+          <div style="text-align:right;">
+            <span style="color:#64748b;">Variance (Over/Short):</span>
+            <strong id="shift-edit-variance-preview" style="display:block; font-size:14px; color:#059669;">₱ 0.00</strong>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-bottom:14px;">
+          <label class="field" style="width: 100%;">
+            <span>Remarks / Reason for Adjustment</span>
+            <div class="input-shell">
+              <input id="shift-edit-notes" type="text" placeholder="e.g. Corrected cashier cash count typo" />
+            </div>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="shift-edit-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit" style="background-color: #2563eb;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mandatory Void Transaction Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="void-transaction-modal">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 style="color:#dc2626;">Void Transaction</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="void-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="void-transaction-form">
+        <input id="void-trx-id" type="hidden" />
+        <input id="void-trx-no" type="hidden" />
+        <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:12px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+            <span>Transaction:</span>
+            <strong id="void-trx-display-no">-</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+            <span>Customer:</span>
+            <strong id="void-trx-display-cust">-</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700; color:#dc2626;">
+            <span>Total to Void:</span>
+            <span id="void-trx-display-total">₱ 0.00</span>
+          </div>
+          <p id="void-stock-note" style="margin:8px 0 0 0; font-size:11.5px; color:#991b1b;">
+            ⚠️ <strong>Inventory Reversal:</strong> All sold product quantities will automatically be returned to stock, and a void event will be recorded.
+          </p>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Mandatory Void Reason *</span>
+            <div class="input-shell input-shell--select">
+              <select id="void-reason-select" required="">
+                <option disabled="" hidden="" selected="" value="">Select Reason for Voiding</option>
+                <option value="Customer Cancelled / Walked Out">Customer Cancelled / Walked Out</option>
+                <option value="Encoder / Cashier Mistake">Encoder / Cashier Mistake</option>
+                <option value="Defective / Returned Item">Defective / Returned Item</option>
+                <option value="Pricing / Barcode Scan Error">Pricing / Barcode Scan Error</option>
+                <option value="Duplicate Sale Entry">Duplicate Sale Entry</option>
+                <option value="Other">Other (Specify in notes)</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Additional Remarks</span>
+            <div class="input-shell">
+              <input id="void-reason-notes" placeholder="Explain reason in detail..." type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="void-modal-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" id="void-modal-confirm-btn" type="submit" style="background-color: #dc2626;">Confirm &amp; Void Sale</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Voided Transactions Table History Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="voided-transactions-modal">
+    <div class="modal-card" style="max-width: 1240px; width: 95vw; max-height: 88vh; display: flex; flex-direction: column;">
+      <div class="modal-header" style="border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: #fef2f2; display: flex; align-items: center; justify-content: center; color: #dc2626; border: 1px solid #fecaca;">
+            <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4h6v2"></path></svg>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 700;">Voided Transactions History Log</h3>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">Audit ledger of voided transactions with reasons, authorized supervisors, and restored inventory.</p>
+          </div>
+          <span class="inv-status inv-status--danger" id="void-history-count-badge" style="font-size: 11.5px; font-weight: 700; margin-left: 6px;">0 Voided</span>
+        </div>
+        <button aria-label="Close modal" class="modal-close-btn" id="void-history-modal-close" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Controls toolbar -->
+      <div style="padding: 12px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; gap: 10px; flex: 1; min-width: 280px; flex-wrap: wrap;">
+          <div class="input-shell" style="flex: 1; min-width: 220px; height: 34px;">
+            <input type="text" id="void-history-search-input" placeholder="Search by TRX #, invoice, customer, remarks..." style="height: 32px; font-size: 12px; padding: 0 10px;" />
+          </div>
+          <div class="input-shell input-shell--select" style="width: 220px; height: 34px;">
+            <select id="void-history-reason-filter" style="height: 32px; font-size: 12px; padding: 0 8px;">
+              <option value="ALL">All Void Reasons</option>
+              <option value="Customer Cancelled / Walked Out">Customer Cancelled / Walked Out</option>
+              <option value="Encoder / Cashier Mistake">Encoder / Cashier Mistake</option>
+              <option value="Defective / Returned Item">Defective / Returned Item</option>
+              <option value="Pricing / Barcode Scan Error">Pricing / Barcode Scan Error</option>
+              <option value="Duplicate Sale Entry">Duplicate Sale Entry</option>
+              <option value="Other">Other</option>
+            </select>
+            <svg aria-hidden="true" class="chevron" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button id="void-history-refresh-btn" type="button" class="btn btn--secondary" style="height: 34px; font-size: 12px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width: 14px; height: 14px;"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Body -->
+      <div style="padding: 0; flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+        <div class="table-responsive" style="flex: 1; max-height: 480px; overflow-y: auto; overflow-x: auto;">
+          <table class="users-table" style="width: 100%; min-width: 1160px; font-size: 13px;">
+            <thead>
+              <tr>
+                <th style="width: 45px; min-width: 45px; max-width: 45px;">#</th>
+                <th style="min-width: 150px; white-space: nowrap;">Transaction No.</th>
+                <th style="min-width: 140px; white-space: nowrap;">Invoice No.</th>
+                <th style="min-width: 150px;">Customer</th>
+                <th style="min-width: 130px;">Voided Date &amp; Time</th>
+                <th style="min-width: 120px; text-align: right;">Amount Voided</th>
+                <th style="min-width: 170px;">Mandatory Void Reason</th>
+                <th style="min-width: 160px;">Remarks / Notes</th>
+                <th style="min-width: 130px;">Voided By</th>
+                <th style="min-width: 110px; text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="voided-transactions-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="users-footer" style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; background: #fff;">
+          <div class="users-entries-info" id="void-history-entries-info">Showing 0 to 0 of 0 entries</div>
+          <div class="pagination" id="void-history-pagination"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="border-top: 1px solid #e2e8f0; padding: 12px 20px;">
+        <button class="modal-btn modal-btn--cancel" id="void-history-modal-dismiss" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voided Expenses Table History Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="voided-expenses-modal">
+    <div class="modal-card" style="max-width: 1240px; width: 95vw; max-height: 88vh; display: flex; flex-direction: column;">
+      <div class="modal-header" style="border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: #fef2f2; display: flex; align-items: center; justify-content: center; color: #dc2626; border: 1px solid #fecaca;">
+            <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4h6v2"></path></svg>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 700;">Voided Expenses Audit History Log</h3>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">Audit ledger of voided expenses with category, voided date, authorized user, and reason.</p>
+          </div>
+          <span class="inv-status inv-status--danger" id="voided-expenses-modal-count-badge" style="font-size: 11.5px; font-weight: 700; margin-left: 6px;">0 Voided</span>
+        </div>
+        <button aria-label="Close modal" class="modal-close-btn" id="voided-expenses-modal-close" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Controls toolbar -->
+      <div style="padding: 12px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; gap: 10px; flex: 1; min-width: 280px; flex-wrap: wrap;">
+          <div class="input-shell" style="flex: 1; min-width: 220px; height: 34px;">
+            <input type="text" id="voided-expenses-search-input" placeholder="Search by description, category, reference, notes, voided by..." style="height: 32px; font-size: 12px; padding: 0 10px;" />
+          </div>
+          <div class="input-shell input-shell--select" style="width: 220px; height: 34px;">
+            <select id="voided-expenses-category-filter" style="height: 32px; font-size: 12px; padding: 0 8px;">
+              <option value="">All Categories</option>
+            </select>
+            <svg aria-hidden="true" class="chevron" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button id="voided-expenses-refresh-btn" type="button" class="btn btn--secondary" style="height: 34px; font-size: 12px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width: 14px; height: 14px;"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Body -->
+      <div style="padding: 0; flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+        <div class="table-responsive" style="flex: 1; max-height: 480px; overflow-y: auto; overflow-x: auto;">
+          <table class="users-table" style="width: 100%; min-width: 1100px; font-size: 13px;">
+            <thead>
+              <tr>
+                <th style="width: 45px; min-width: 45px; max-width: 45px;">#</th>
+                <th style="min-width: 110px; white-space: nowrap;">Original Date</th>
+                <th style="min-width: 130px;">Category</th>
+                <th style="min-width: 200px;">Description &amp; Notes</th>
+                <th style="min-width: 110px;">Payment Method</th>
+                <th style="min-width: 120px;">Reference No.</th>
+                <th style="min-width: 120px; text-align: right;">Amount Voided</th>
+                <th style="min-width: 140px;">Voided Date &amp; Time</th>
+                <th style="min-width: 120px;">Voided By</th>
+                <th style="min-width: 150px;">Reason / Status</th>
+              </tr>
+            </thead>
+            <tbody id="voided-expenses-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="users-footer" style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; background: #fff;">
+          <div class="users-entries-info" id="voided-expenses-entries-info">Showing 0 to 0 of 0 entries</div>
+          <div class="pagination" id="voided-expenses-pagination"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="border-top: 1px solid #e2e8f0; padding: 12px 20px;">
+        <button class="modal-btn modal-btn--cancel" id="voided-expenses-modal-dismiss" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Physical Stock Count Audit Worksheet Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="inventory-audit-modal">
+    <div class="modal-card" style="max-width: 950px; width: 95vw; height: 90vh; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0;">Physical Stock Count Worksheet (Inventory Audit)</h3>
+          <p style="margin:4px 0 0 0; font-size:12px; color:#64748b;">Compare physical shelf count against system stock to reconcile variances.</p>
+        </div>
+        <button aria-label="Close modal" class="modal-close-btn" id="audit-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <div style="padding: 12px 20px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:10px; flex:1; min-width:300px;">
+          <input id="audit-search-input" placeholder="Search product code, name, barcode..." style="flex:1; padding:6px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; outline:none;" type="text" />
+          <select id="audit-category-filter" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; outline:none;">
+            <option value="">All Categories</option>
+          </select>
+          <select id="audit-location-filter" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; outline:none;">
+            <option value="">All Locations</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="audit-prefill-btn" type="button" class="btn btn--secondary" style="font-size:12px; padding:4px 10px;" title="Set counted equal to system stock as a starting baseline">
+            Pre-fill System Stock
+          </button>
+          <button id="audit-clear-btn" type="button" class="btn btn--secondary" style="font-size:12px; padding:4px 10px; color:#dc2626;">
+            Reset Counts
+          </button>
+        </div>
+      </div>
+      <!-- Audit stats bar -->
+      <div style="padding: 8px 20px; background: #f0f9ff; border-bottom: 1px solid #bae6fd; display:flex; gap:20px; font-size:12px; color:#0369a1;">
+        <span>Total Items: <strong id="audit-stat-total">0</strong></span>
+        <span>Counted: <strong id="audit-stat-counted">0</strong></span>
+        <span>With Variance: <strong id="audit-stat-variances" style="color:#ea580c;">0</strong></span>
+        <span>Net Value Variance: <strong id="audit-stat-net-value">₱ 0.00</strong></span>
+      </div>
+      <div class="modal-body" style="flex:1; overflow-y:auto; padding:0;">
+        <table class="users-table" style="width:100%; font-size:13px;">
+          <thead style="position:sticky; top:0; background:#f8fafc; z-index:2;">
+            <tr>
+              <th style="width:40px;">#</th>
+              <th>Code</th>
+              <th>Product Name</th>
+              <th>Location</th>
+              <th>Unit</th>
+              <th style="text-align:right;">System Stock</th>
+              <th style="width:120px; text-align:center;">Physical Count</th>
+              <th style="text-align:right;">Variance</th>
+              <th style="text-align:center;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="audit-worksheet-tbody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:12px; color:#64748b;">
+          Applying audit adjustments will update inventory stock balances immediately and log audit movements.
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="modal-btn modal-btn--cancel" id="audit-modal-cancel" type="button">Close</button>
+          <button class="modal-btn" id="audit-save-draft-btn" type="button" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;">Save Draft</button>
+          <button class="modal-btn modal-btn--save" id="audit-apply-btn" type="button" style="background:#10b981;">Apply Audit Adjustments</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inventory Returns (RMA: Customer & Supplier Returns) Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="inventory-returns-modal">
+    <div class="modal-card" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3>Inventory Returns &amp; RMA</h3>
+        <button aria-label="Close modal" class="modal-close-btn" id="rma-modal-close" type="button">
+          <svg aria-hidden="true" viewbox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+      <div style="display:flex; border-bottom:1px solid #e2e8f0;">
+        <button id="rma-tab-customer" type="button" style="flex:1; padding:10px; border:none; background:white; font-weight:700; color:#0284c7; border-bottom:2px solid #0284c7; cursor:pointer;">
+          Customer Return (Refund / Restock)
+        </button>
+        <button id="rma-tab-supplier" type="button" style="flex:1; padding:10px; border:none; background:#f8fafc; font-weight:600; color:#64748b; cursor:pointer;">
+          Supplier Return (RTV)
+        </button>
+      </div>
+      <!-- Tab 1: Customer Return Form -->
+      <form class="modal-form" id="rma-customer-form" style="padding:16px 20px;">
+        <div class="form-row">
+          <label class="field">
+            <span>Select Product *</span>
+            <div class="input-shell input-shell--select">
+              <select id="rma-cust-product" required="">
+                <option disabled="" hidden="" selected="" value="">Choose product to return...</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Quantity to Return *</span>
+            <div class="input-shell">
+              <input id="rma-cust-qty" min="0.01" placeholder="1" required="" step="0.01" type="number" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Refund Amount (₱)</span>
+            <div class="input-shell">
+              <input id="rma-cust-amount" min="0" placeholder="0.00" step="0.01" type="number" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Item Condition &amp; Stock Action *</span>
+            <div class="input-shell input-shell--select">
+              <select id="rma-cust-disposition" required="">
+                <option value="restock">Good Condition: Return to Sellable Stock (+ Stock)</option>
+                <option value="damaged">Damaged / Defective Scrap: Do NOT Restock</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Refund Mode</span>
+            <div class="input-shell input-shell--select">
+              <select id="rma-cust-refund-method">
+                <option value="Cash Refund">Cash Refund (Drawer Payout)</option>
+                <option value="Store Credit">Store Credit / AR Offset</option>
+                <option value="Exchange">Direct Item Exchange</option>
+                <option value="None">No Refund</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+          <label class="field">
+            <span>Return Reason *</span>
+            <div class="input-shell">
+              <input id="rma-cust-reason" list="rma-reasons-list" placeholder="e.g. Factory Defect, Wrong Size" required="" type="text" />
+              <datalist id="rma-reasons-list">
+                <option value="Defective / Not working"></option>
+                <option value="Wrong Item / Spec Mismatch"></option>
+                <option value="Customer Changed Mind"></option>
+                <option value="Damaged in transit"></option>
+              </datalist>
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Customer (for Store Credit / AR Offset)</span>
+            <div class="input-shell">
+              <input id="rma-cust-customer" list="pos-customer-datalist" placeholder="Search customer (optional)" type="text" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Original Transaction / Invoice No.</span>
+            <div class="input-shell">
+              <input id="rma-cust-ref-trx" placeholder="e.g. TRX-2026-0001 (optional)" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="rma-cust-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit" style="background-color: #0284c7;">Process Customer Return</button>
+        </div>
+      </form>
+      <!-- Tab 2: Supplier Return (RTV) Form -->
+      <form class="modal-form hidden" id="rma-supplier-form" style="padding:16px 20px;">
+        <div class="form-row">
+          <label class="field">
+            <span>Select Supplier *</span>
+            <div class="input-shell input-shell--select">
+              <select id="rma-supp-select" required="">
+                <option disabled="" hidden="" selected="" value="">Select Supplier...</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Select Product *</span>
+            <div class="input-shell input-shell--select">
+              <select id="rma-supp-product" required="">
+                <option disabled="" hidden="" selected="" value="">Select product to return...</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row product-form-grid product-form-grid--two">
+          <label class="field">
+            <span>Quantity to Return *</span>
+            <div class="input-shell">
+              <input id="rma-supp-qty" min="0.01" placeholder="1" required="" step="0.01" type="number" />
+            </div>
+          </label>
+          <label class="field">
+            <span>Unit Cost (₱)</span>
+            <div class="input-shell">
+              <input id="rma-supp-cost" min="0" placeholder="0.00" step="0.01" type="number" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>RTV Reason *</span>
+            <div class="input-shell">
+              <input id="rma-supp-reason" placeholder="e.g. Defective Batch, Expired Shelf Life, Vendor Recall" required="" type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Debit Memo / Return Notes</span>
+            <div class="input-shell">
+              <input id="rma-supp-notes" placeholder="RTV tracking or courier notes..." type="text" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="rma-supp-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit" style="background-color: #6366f1;">Process Supplier Return (RTV)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Returns & RMA History Log Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="returns-history-modal">
+    <div class="modal-card" style="max-width: 1280px; width: 96vw; max-height: 88vh; display: flex; flex-direction: column;">
+      <div class="modal-header" style="border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 34px; height: 34px; border-radius: 8px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; color: #0284c7; border: 1px solid #bae6fd;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width: 18px; height: 18px;"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 700;">Returns &amp; RMA History Log</h3>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">Audit ledger for Customer Returns (Restock/Scrap refunds) and Supplier Returns (RTV Debit Memos).</p>
+          </div>
+          <div style="display: flex; gap: 6px; margin-left: 8px; align-items: center;">
+            <span class="inv-status" id="returns-history-total-badge" style="font-size: 11.5px; font-weight: 700; background: #f1f5f9; color: #334155; border-color: #cbd5e1;">0 Total</span>
+            <span class="inv-status" id="returns-history-cust-badge" style="font-size: 11.5px; font-weight: 700; background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">0 Customer</span>
+            <span class="inv-status" id="returns-history-supp-badge" style="font-size: 11.5px; font-weight: 700; background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff;">0 Supplier (RTV)</span>
+          </div>
+        </div>
+        <button aria-label="Close modal" class="modal-close-btn" id="returns-history-modal-close" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Controls toolbar -->
+      <div style="padding: 12px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; gap: 10px; flex: 1; min-width: 280px; flex-wrap: wrap;">
+          <div class="input-shell" style="flex: 1; min-width: 200px; height: 34px;">
+            <input type="text" id="returns-history-search-input" placeholder="Search RMA #, product, customer, vendor, reason..." style="height: 32px; font-size: 12px; padding: 0 10px;" />
+          </div>
+          <div class="input-shell input-shell--select" style="width: 170px; height: 34px;">
+            <select id="returns-history-type-filter" style="height: 32px; font-size: 12px; padding: 0 8px;">
+              <option value="ALL">All Return Types</option>
+              <option value="Customer Return">Customer Returns</option>
+              <option value="Supplier Return (RTV)">Supplier Returns (RTV)</option>
+            </select>
+            <svg aria-hidden="true" class="chevron" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+          <div class="input-shell input-shell--select" style="width: 190px; height: 34px;">
+            <select id="returns-history-disposition-filter" style="height: 32px; font-size: 12px; padding: 0 8px;">
+              <option value="ALL">All Dispositions / Actions</option>
+              <option value="restock">Restocked (+Stock)</option>
+              <option value="damaged">Damaged / Scrapped (Loss)</option>
+              <option value="rtv">Returned to Vendor (-Stock)</option>
+            </select>
+            <svg aria-hidden="true" class="chevron" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button id="returns-history-refresh-btn" type="button" class="btn btn--secondary" style="height: 34px; font-size: 12px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width: 14px; height: 14px;"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
+            Refresh
+          </button>
+          <button id="returns-history-process-shortcut-btn" type="button" class="btn btn--primary" style="height: 34px; font-size: 12px; padding: 0 12px; display: inline-flex; align-items: center; gap: 5px; background: #0284c7; color: white;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            + Process Return
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Body -->
+      <div style="padding: 0; flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+        <div class="table-responsive" style="flex: 1; max-height: 480px; overflow-y: auto; overflow-x: auto;">
+          <table class="users-table" style="width: 100%; min-width: 1200px; font-size: 13px;">
+            <thead>
+              <tr>
+                <th style="width: 45px; min-width: 45px; max-width: 45px;">#</th>
+                <th style="min-width: 130px; white-space: nowrap;">RMA / Voucher ID</th>
+                <th style="min-width: 130px;">Return Type</th>
+                <th style="min-width: 150px;">Product Name</th>
+                <th style="min-width: 70px; text-align: center;">Qty</th>
+                <th style="min-width: 140px;">Stock Action</th>
+                <th style="min-width: 120px; text-align: right;">Financial Impact</th>
+                <th style="min-width: 130px;">Settlement Mode</th>
+                <th style="min-width: 150px;">Party (Customer / Vendor)</th>
+                <th style="min-width: 160px;">Reason &amp; Notes</th>
+                <th style="min-width: 130px;">Date &amp; Time</th>
+                <th style="min-width: 100px; text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="returns-history-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="users-footer" style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; background: #fff;">
+          <div class="users-entries-info" id="returns-history-entries-info">Showing 0 to 0 of 0 entries</div>
+          <div class="pagination" id="returns-history-pagination"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="border-top: 1px solid #e2e8f0; padding: 12px 20px;">
+        <button class="modal-btn modal-btn--cancel" id="returns-history-modal-dismiss" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Inventory Register View All Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="inventory-view-all-modal" style="z-index: 1050;">
+    <div class="modal-card" style="max-width: 1280px; width: 96vw; max-height: 90vh; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+      <div class="modal-header" style="border-bottom: 1px solid #e2e8f0; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: #eff6ff; display: flex; align-items: center; justify-content: center; color: #2563eb; border: 1px solid #bfdbfe;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 19px; height: 19px;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 700;">Complete Inventory Register</h3>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #64748b;">Full inventory register with real-time stock balances, categories, locations, and pricing.</p>
+          </div>
+          <span class="inv-status" id="inv-view-all-badge" style="margin-left: 10px; font-size: 12px; font-weight: 700; background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">0 Items</span>
+        </div>
+        <button aria-label="Close modal" class="modal-close-btn" id="inventory-view-all-modal-close" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Controls & Filter Toolbar -->
+      <div style="padding: 12px 20px; border-bottom: 1px solid #e2e8f0; background: #ffffff; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: space-between;">
+        <div style="display: flex; gap: 10px; align-items: center; flex: 1; min-width: 280px; flex-wrap: wrap;">
+          <div class="inv-search-wrap" style="flex: 1; min-width: 220px; max-width: 380px;">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+            <input id="inv-view-all-search" placeholder="Search by name, code, barcode..." type="text" />
+          </div>
+          <div class="inv-cat-select-wrap">
+            <select id="inv-view-all-category">
+              <option value="">All Categories</option>
+            </select>
+            <svg aria-hidden="true" class="select-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+          <div class="inv-cat-select-wrap">
+            <select id="inv-view-all-location">
+              <option value="">All Locations</option>
+            </select>
+            <svg aria-hidden="true" class="select-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+          <div class="inv-cat-select-wrap">
+            <select id="inv-view-all-status">
+              <option value="">All Statuses</option>
+              <option value="in">In Stock</option>
+              <option value="low">Low Stock</option>
+              <option value="out">Out of Stock</option>
+            </select>
+            <svg aria-hidden="true" class="select-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <button class="btn btn--secondary" id="inv-view-all-refresh-btn" style="padding: 7px 14px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          Refresh
+        </button>
+      </div>
+
+      <!-- Modal Table Body -->
+      <div style="flex: 1; overflow-y: auto; overflow-x: auto; min-height: 380px; max-height: calc(90vh - 200px); padding: 0;">
+        <table class="inv-table" style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="width: 40px;">#</th>
+              <th>Product Code</th>
+              <th>Product Name</th>
+              <th>Barcode</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Unit</th>
+              <th>Current Stock</th>
+              <th>Reorder Level</th>
+              <th>Price</th>
+              <th>Stock Value</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="inv-view-all-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer" style="border-top: 1px solid #e2e8f0; padding: 12px 20px; background: #f8fafc; display: flex; justify-content: space-between; align-items: center;">
+        <span id="inv-view-all-entries-info" style="font-size: 12.5px; color: #64748b; font-weight: 600;">Showing 0 entries</span>
+        <div class="pagination" id="inv-view-all-pagination"></div>
+        <button class="modal-btn modal-btn--cancel" id="inventory-view-all-modal-dismiss" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AR Payment Collection Modal -->
+  <div class="modal-overlay hidden" id="ar-collection-modal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="ar-collection-modal-title">Collect AR Payment</h3>
+        <button class="modal-close-btn" id="ar-collection-modal-close" type="button">&times;</button>
+      </div>
+      <form class="modal-form" id="ar-collection-form" style="padding: 16px 20px;">
+        <input type="hidden" id="ar-collection-tx-id" />
+        <div class="form-row" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+            <span style="color: #64748b;">Customer:</span>
+            <strong id="ar-collection-customer" style="color: #0f172a;">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+            <span style="color: #64748b;">Invoice No:</span>
+            <strong id="ar-collection-invoice" style="color: #0f172a;">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700;">
+            <span style="color: #9a3412;">Outstanding Balance:</span>
+            <span id="ar-collection-balance" style="color: #9a3412;">₱0.00</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Payment Amount (₱) *</span>
+            <div class="input-shell no-icon">
+              <input id="ar-collection-amount" min="0.01" step="0.01" required type="number" placeholder="0.00" style="font-weight: 700; font-size: 15px; padding-left: 14px;" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Payment Method</span>
+            <div class="input-shell input-shell--select no-icon">
+              <select id="ar-collection-method" style="width: 100%; height: 40px; border: 1px solid var(--color-border); border-radius: var(--border-radius-md); background: #fafafa; padding: 0 36px 0 14px; font-weight: 600; font-size: 13px; color: var(--color-text-dark); cursor: pointer; outline: none;">
+                <option value="Cash">Cash</option>
+                <option value="GCash">GCash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Check">Check</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Collection Notes / Reference</span>
+            <div class="input-shell no-icon">
+              <input id="ar-collection-notes" type="text" placeholder="e.g. Official Receipt # or Check #" style="padding-left: 14px;" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="ar-collection-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit" style="background-color: #059669;">Confirm Collection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AR Invoice Edit Modal -->
+  <div class="modal-overlay hidden" id="ar-edit-modal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="ar-edit-modal-title">Edit Account Receivable Invoice</h3>
+        <button class="modal-close-btn" id="ar-edit-modal-close" type="button">&times;</button>
+      </div>
+      <form class="modal-form" id="ar-edit-form" style="padding: 16px 20px;">
+        <input type="hidden" id="ar-edit-tx-id" />
+        <div class="form-row" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+            <span style="color: #64748b;">Invoice No:</span>
+            <strong id="ar-edit-invoice" style="color: #0f172a; font-family: monospace;">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+            <span style="color: #64748b;">Total Amount:</span>
+            <span id="ar-edit-total" style="color: #0f172a; font-weight: 600;">₱0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700;">
+            <span style="color: #9a3412;">Outstanding Balance:</span>
+            <span id="ar-edit-balance" style="color: #9a3412;">₱0.00</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Customer Name *</span>
+            <div class="input-shell no-icon">
+              <input id="ar-edit-customer" required type="text" placeholder="Customer Name" style="padding-left: 14px;" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Collected Payment (₱) *</span>
+            <div class="input-shell no-icon">
+              <input id="ar-edit-payment" min="0" step="0.01" required type="number" placeholder="0.00" style="font-weight: 700; color: #047857; padding-left: 14px;" />
+            </div>
+            <small style="font-size: 11px; color: #64748b; margin-top: 2px;">Adjust to correct mistyped payments without voiding the sale.</small>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Due Date *</span>
+            <div class="input-shell no-icon">
+              <input id="ar-edit-due-date" required type="date" style="padding-left: 14px;" />
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Payment Method</span>
+            <div class="input-shell input-shell--select no-icon">
+              <select id="ar-edit-method" style="width: 100%; height: 40px; border: 1px solid var(--color-border); border-radius: var(--border-radius-md); background: #fafafa; padding: 0 36px 0 14px; font-weight: 600; font-size: 13px; color: var(--color-text-dark); cursor: pointer; outline: none;">
+                <option value="Cash">Cash</option>
+                <option value="GCash">GCash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Check">Check</option>
+              </select>
+              <svg aria-hidden="true" class="chevron" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Reference No. / Notes</span>
+            <div class="input-shell no-icon">
+              <input id="ar-edit-notes" type="text" placeholder="e.g. Reference #, PO #, or remarks" style="padding-left: 14px;" />
+            </div>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn modal-btn--cancel" id="ar-edit-cancel" type="button">Cancel</button>
+          <button class="modal-btn modal-btn--save" type="submit" style="background-color: #0284c7;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden hardware-modal" id="sale-date-modal" role="dialog" aria-modal="true" aria-labelledby="sale-date-title">
+    <div class="modal-card" style="max-width:560px;width:calc(100% - 32px);">
+      <div class="modal-header">
+        <h3 id="sale-date-title">Correct Sale Date</h3>
+        <button id="sale-date-close" class="modal-close-btn" type="button" aria-label="Close sale date correction">&times;</button>
+      </div>
+      <form id="sale-date-form" class="modal-form" style="padding:16px 20px;">
+        <p id="sale-date-transaction" style="font-weight:700;overflow-wrap:anywhere;"></p>
+        <p style="font-size:12px;color:#64748b;">Recorded On: <span id="sale-date-recorded"></span></p>
+        <label class="field"><span>Sale Date</span><input id="sale-date-value" type="date" required /></label>
+        <label class="field"><span>Reason for Correction</span><textarea id="sale-date-reason" rows="3" maxlength="500" required placeholder="Explain the original sale date from the paper invoice"></textarea></label>
+        <p style="font-size:12px;color:#64748b;">This changes the sale date used in receipts and sales reports. Stock quantities, payment amounts, payment dates and cash drawer totals stay unchanged.</p>
+        <details style="font-size:12px;"><summary>Date Correction History</summary><p id="sale-date-history" style="white-space:pre-wrap;overflow-wrap:anywhere;"></p></details>
+        <div class="modal-footer">
+          <button id="sale-date-cancel" class="modal-btn modal-btn--cancel" type="button">Cancel</button>
+          <button id="sale-date-save" class="modal-btn modal-btn--save" type="submit">Save Date</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Receiving Record Confirmation Modal -->
+  <div class="modal-overlay hidden hardware-modal" id="ri-delete-confirm-modal">
+    <div class="modal-card" style="max-width: 440px; padding: 24px; text-align: center; position: relative;">
+      <button class="modal-close-btn" id="ri-delete-confirm-close" type="button" style="position: absolute; top: 12px; right: 12px;" aria-label="Close modal">&times;</button>
+      <div style="margin-bottom: 14px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+          <svg aria-hidden="true" style="width: 28px; height: 28px; stroke: #dc2626; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;" viewBox="0 0 24 24">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14H6L5 6"></path>
+            <path d="M10 11v6M14 11v6"></path>
+            <path d="M9 6V4h6v2"></path>
+          </svg>
+        </div>
+      </div>
+      <h3 id="ri-delete-confirm-title" style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 8px;">Delete Receiving Record</h3>
+      <p id="ri-delete-confirm-message" style="color: #475569; font-size: 13.5px; line-height: 1.5; margin: 0 0 16px;">
+        Are you sure you want to delete receiving record <strong id="ri-delete-confirm-ctrl" style="color: #dc2626; font-family: monospace;">-</strong>? This will reverse the inventory quantities.
+      </p>
+      <div id="ri-delete-warning-box" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 10px 12px; margin-bottom: 16px; text-align: left; font-size: 12px; color: #92400e;">
+        <strong style="display: block; margin-bottom: 2px;">⚠️ Stock Reduction Notice</strong>
+        <span id="ri-delete-warning-text"></span>
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button class="modal-btn modal-btn--cancel" id="ri-delete-confirm-cancel" style="flex: 1; height: 38px;" type="button">Cancel</button>
+        <button class="modal-btn" id="ri-delete-confirm-submit" style="flex: 1; height: 38px; background-color: #dc2626; color: #ffffff; border: none; font-weight: 700; cursor: pointer; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;" type="button">
+          <svg aria-hidden="true" style="width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2;" viewBox="0 0 24 24">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14H6L5 6"></path>
+            <path d="M10 11v6M14 11v6"></path>
+            <path d="M9 6V4h6v2"></path>
+          </svg>
+          <span id="ri-delete-confirm-btn-text">Confirm Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+

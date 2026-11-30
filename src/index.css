@@ -1,0 +1,29 @@
+@import './styles/base.css';
+@import './styles/tables.css';
+@import './components/titlebar/titlebar.css';
+@import './screens/license/license.css';
+@import './screens/login/login.css';
+@import './components/sidebar/sidebar.css';
+@import './screens/dashboard/dashboard.css';
+
+@import './screens/pos/pos.css';
+@import './screens/placeholder/placeholder.css';
+@import './screens/products/products.css';
+@import './screens/expenses/expenses.css';
+@import './components/modals/modals.css';
+@import './screens/inventory/inventory.css';
+@import './screens/reports/reports.css';
+@import './screens/transactions/transactions.css';
+@import './screens/accounts-receivable/accounts-receivable.css';
+@import './screens/receiving-inventory/receiving-inventory.css';
+@import './screens/users/users.css';
+@import './screens/settings/settings.css';
+@import './screens/profile/profile.css';
+@import './screens/accounts-payable/accounts-payable.css';
+@import './screens/customers/customers.css';
+@import './screens/shifts/shifts.css';
+
+/* The explicit local registration test session asks for no recovery codes. */
+body.local-registration-test .profile-form:has(#profile-save-recovery-btn) {
+  display: none !important;
+}

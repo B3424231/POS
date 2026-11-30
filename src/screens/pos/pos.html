@@ -1,0 +1,313 @@
+<div class="view-panel hidden" id="view-pos">
+  <header class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <h2>POS / Sales</h2>
+      <span class="inv-status inv-status--neutral" id="pos-shift-indicator" style="cursor: pointer;" title="Click to view shift details">
+        No Active Shift
+      </span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="font-size: 11px; background: #f1f5f9; color: #475569; padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1;" title="Hotkey: F2 (Focus Search)">
+        ⌨️ <strong>F2</strong>: Search
+      </span>
+      <button id="pos-drawer-float-btn" type="button" class="btn btn--secondary" style="font-size: 13px; padding: 6px 12px; display: flex; align-items: center; gap: 6px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Drawer Float (In/Out)
+      </button>
+      <button id="pos-x-reading-btn" type="button" class="btn btn--secondary" style="font-size: 13px; padding: 6px 12px; display: flex; align-items: center; gap: 6px; color: #2563eb;" title="Print interim cash drawer snapshot without closing shift">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 15px; height: 15px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y1="13"/><line x1="16" y1="17" x2="8" y1="17"/></svg>
+        X-Reading
+      </button>
+    </div>
+  </header>
+  <div class="pos-layout">
+    <!-- Left Column: Product Catalog -->
+    <div class="pos-catalog">
+      <div class="pos-search-bar">
+        <div class="pos-search-input">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+          </svg>
+          <input id="pos-search" placeholder="Search product or scan barcode... (F2)" type="text" />
+        </div>
+      </div>
+      <div class="pos-products-wrap panel">
+        <div class="pos-table-scroll">
+          <table class="pos-table">
+            <thead>
+              <tr>
+                <th colspan="2">Product</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th style="width: 40px;"></th>
+              </tr>
+            </thead>
+            <tbody id="pos-product-list"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="pos-entries-info">Showing 1 to 8 of 8 entries</span>
+          <div class="pagination">
+            <button class="page-btn" disabled="">&lt;</button>
+            <button class="page-btn page-btn--active">1</button>
+            <button class="page-btn">&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Right Column: Shopping Cart -->
+    <div class="pos-cart">
+      <div class="cart-top panel">
+        <div class="cart-header-row">
+          <div class="cart-title">
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <h3>Cart</h3>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button class="clear-cart-top-btn" id="pos-refresh-cart-btn" style="background-color: #f0fdf4; color: #16a34a; border-color: #bbf7d0;" title="Refresh cart prices from catalog">
+              <svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px;">
+                <path d="M23 4v6h-6"></path>
+                <path d="M1 20v-6h6"></path>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              Refresh
+            </button>
+            <button class="clear-cart-top-btn" id="pos-error-correct-btn" style="background-color: #fee2e2; color: #dc2626; border-color: #fca5a5;" title="Reduce the last cart item by one, or remove it when its quantity is one or less">
+              <svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                <line x1="18" y1="9" x2="12" y2="15"></line>
+                <line x1="12" y1="9" x2="18" y2="15"></line>
+              </svg>
+              Error Correct
+            </button>
+            <button class="clear-cart-top-btn" id="clear-cart-btn">
+              <svg aria-hidden="true" viewbox="0 0 24 24">
+                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                </path>
+              </svg>
+              Clear Cart
+            </button>
+          </div>
+        </div>
+        <div class="cart-items-scroll">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th style="text-align: center; width: 85px;">Qty</th>
+                <th style="text-align: right; width: 80px;">Price</th>
+                <th style="text-align: right; width: 80px;">Total</th>
+                <th style="width: 50px; text-align: center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cart-items-list"></tbody>
+          </table>
+          <div class="cart-empty-msg" id="cart-empty-msg">
+            <svg aria-hidden="true" viewbox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <p>Cart is empty</p>
+            <span>Click + to add products</span>
+          </div>
+        </div>
+        <div class="cart-totals">
+          <div class="totals-row totals-row--subtotal">
+            <span>SUBTOTAL</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="totals-val" id="cart-subtotal">₱ 0.00</span>
+              <!-- Discount Presets Bar compact -->
+              <div class="pos-discount-chips" style="display: flex; gap: 3px;">
+                <button id="pos-btn-senior" type="button" style="font-size: 10px; padding: 2px 6px; border: 1px solid #cbd5e1; border-radius: 4px; background: #f8fafc; color: #0369a1; cursor: pointer; font-weight: 600;" title="Philippine Statutory: VAT Exempt + 20% Discount">
+                  👴 Senior 20%
+                </button>
+                <button id="pos-btn-employee" type="button" style="font-size: 10px; padding: 2px 6px; border: 1px solid #cbd5e1; border-radius: 4px; background: #f8fafc; color: #4338ca; cursor: pointer; font-weight: 600;" title="Flat 10% Employee Discount">
+                  🏷️ Staff 10%
+                </button>
+                <button id="pos-btn-clear-discount" type="button" style="font-size: 10px; padding: 2px 5px; border: 1px solid #fca5a5; border-radius: 4px; background: #fff1f2; color: #e11d48; cursor: pointer;" title="Remove discount">
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="totals-row totals-row--line-discount" id="cart-line-discount-row" style="display: none; font-size: 11px; color: #dc2626; margin-top: 1px;">
+            <span>ITEM DISCOUNTS</span>
+            <span class="totals-val" id="cart-line-discount">-₱ 0.00</span>
+          </div>
+          <div class="totals-row-grid">
+            <div class="totals-col">
+              <label for="cart-discount" id="cart-discount-label">DISCOUNT</label>
+              <div class="totals-input-shell totals-input-shell--currency">
+                <span aria-hidden="true">₱</span>
+                <input
+                  aria-label="Order discount amount"
+                  class="totals-input"
+                  id="cart-discount"
+                  inputmode="decimal"
+                  min="0"
+                  step="0.01"
+                  type="number"
+                  value="0"
+                />
+              </div>
+            </div>
+            <div class="totals-col">
+              <label for="cart-delivery-fee">DELIVERY</label>
+              <div class="totals-input-shell totals-input-shell--currency">
+                <span aria-hidden="true">₱</span>
+                <input
+                  aria-label="Delivery fee amount"
+                  class="totals-input"
+                  id="cart-delivery-fee"
+                  inputmode="decimal"
+                  min="0"
+                  step="0.01"
+                  type="number"
+                  value="0"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="totals-row totals-row--grand">
+            <span>GRAND TOTAL</span>
+            <span class="totals-val totals-val--grand" id="cart-total">₱ 0.00</span>
+          </div>
+        </div>
+      </div>
+      <div class="cart-bottom panel">
+        <div class="payment-row" style="align-items:center;gap:8px;">
+          <label for="cart-sale-date" class="payment-label">SALE DATE</label>
+          <input id="cart-sale-date" type="date" required style="margin-left:auto;min-width:140px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px;font:inherit;" />
+        </div>
+        <div id="cart-historical-options" class="hidden" style="padding:8px;border:1px solid #cbd5e1;border-radius:5px;font-size:11px;">
+          <label style="display:flex;align-items:center;gap:6px;margin-bottom:6px;"><input id="cart-payment-received-today" type="checkbox" /> Payment received today (include in current shift)</label>
+          <label style="display:flex;align-items:center;gap:6px;"><input id="cart-stock-already-adjusted" type="checkbox" /> Stock already reflects this sale (keep current stock)</label>
+        </div>
+        <p id="cart-sale-date-note" style="font-size:10px;color:#64748b;line-height:1.4;margin:4px 0;"></p>
+        <div class="cart-bottom-grid">
+          <div class="payment-col">
+            <span class="payment-label">TYPE</span>
+            <div class="payment-select-wrap" style="position: relative; width: 100%;">
+              <select id="cart-sale-type"
+                style="width: 100%; appearance: none; -webkit-appearance: none; padding: 4px 22px 4px 8px; border: 1px solid #cbd5e1; border-radius: 5px; outline: none; font-size: 12px; font-weight: 600; color: #0284c7; text-align: left; background-color: #f0f9ff; cursor: pointer;">
+                <option value="Retail">Retail</option>
+                <option value="Wholesale">Wholesale</option>
+              </select>
+              <svg aria-hidden="true" class="select-chevron"
+                style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; pointer-events: none; stroke: #0284c7; stroke-width: 2; fill: none;"
+                viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="payment-col">
+            <span class="payment-label">METHOD</span>
+            <div class="payment-select-wrap" style="position: relative; width: 100%;">
+              <select id="cart-payment-method"
+                style="width: 100%; appearance: none; -webkit-appearance: none; padding: 4px 22px 4px 8px; border: 1px solid #cbd5e1; border-radius: 5px; outline: none; font-size: 12px; font-weight: 600; color: #0f172a; text-align: left; background-color: white; cursor: pointer;">
+                <option value="Cash">Cash</option>
+                <option value="GCash">GCash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+              <svg aria-hidden="true" class="select-chevron"
+                style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; pointer-events: none; stroke: #64748b; stroke-width: 2; fill: none;"
+                viewbox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <!-- Reference # for GCash / Bank Transfer -->
+        <div id="cart-payment-ref-wrap" class="payment-row" style="display: none; align-items: center; margin-top: 6px; margin-bottom: 6px;">
+          <span class="payment-label" style="color: #0284c7; font-weight: 700;">REF #</span>
+          <div style="flex: 1; position: relative;">
+            <input id="cart-payment-ref-input" placeholder="GCash / Bank Reference # (Optional)"
+              type="text" autocomplete="off" />
+          </div>
+        </div>
+        <div class="payment-row payment-row--customer">
+          <span class="payment-label">CUSTOMER</span>
+          <div class="customer-input-wrap">
+            <div class="pos-customer-field-box">
+              <input id="cart-customer-name" placeholder="Walk-in / Select"
+                autocomplete="off"
+                type="text" />
+              <button id="pos-customer-dropdown-toggle" type="button" aria-label="Toggle customer list" tabindex="-1" title="Browse registered customers">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+            </div>
+            <button id="pos-quick-add-customer-btn" type="button" title="Register New Customer">
+              +
+            </button>
+            <div id="pos-customer-dropdown-menu" class="pos-customer-dropdown-menu hidden" role="listbox"></div>
+          </div>
+        </div>
+        <!-- Customer Loyalty Points Banner -->
+        <div id="cart-customer-loyalty-wrap" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 5px; padding: 4px 8px; font-size: 11px; justify-content: space-between; align-items: center;">
+          <div>
+            <span style="color: #166534; font-weight: 600;">⭐ <span id="cart-loyalty-pts">0</span> Pts</span>
+            <span style="color: #64748b; font-size: 10px;">(₱<span id="cart-loyalty-val">0.00</span>)</span>
+            <span id="cart-customer-redeemed-text" class="hidden" style="color: #15803d; font-size: 10px; font-weight: 700; margin-left: 4px;">[REDEEMED]</span>
+          </div>
+          <div style="display: flex; gap: 4px; align-items: center;">
+            <input id="cart-redeem-points-input" type="number" min="1" placeholder="Pts" title="Enter points to redeem or leave blank for max" style="width: 44px; padding: 2px 4px; border: 1px solid #86efac; border-radius: 4px; font-size: 11px; font-weight: 600; text-align: center;" />
+            <button id="cart-redeem-points-btn" type="button" style="background: #16a34a; color: white; border: none; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 600; cursor: pointer;">
+              Redeem
+            </button>
+            <button id="cart-cancel-points-btn" class="hidden" type="button" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 4px; padding: 2px 5px; font-size: 10px; font-weight: 600; cursor: pointer;" title="Cancel Redemption">
+              ✕
+            </button>
+          </div>
+        </div>
+        <div class="cart-bottom-grid">
+          <div class="payment-col">
+            <span class="payment-label">PAYMENT</span>
+            <input class="payment-input" id="cart-payment-input" min="0" step="0.01" type="number" value="0" />
+          </div>
+          <div class="payment-col payment-col--change">
+            <span class="payment-label">CHANGE</span>
+            <span class="change-val" id="cart-change">₱ 0.00</span>
+          </div>
+        </div>
+        <div class="payment-row" id="cart-due-date-row" style="display: none;">
+          <span style="color: #9a3412; font-size: 10px; font-weight: 700;">DUE DATE</span>
+          <input id="cart-due-date-input" type="date" style="width: 130px; padding: 4px 8px; border: 1px solid #fbd5d5; border-radius: 5px; outline: none; font-size: 12px; font-weight: 600; color: #9a3412; text-align: right; background-color: #fef2f2;" />
+        </div>
+      </div>
+      <div class="cart-action-btns">
+        <button class="pos-action-btn pos-action-btn--clear" id="pos-undo-btn"
+          style="background-color: #f59e0b; color: white; border-color: #f59e0b;">
+          <svg aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7v6h6"></path>
+            <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"></path>
+          </svg>
+          UNDO
+        </button>
+        <button class="pos-action-btn pos-action-btn--clear" id="pos-clear-btn">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path d="m18 13-6 6"></path>
+            <path d="m6 19 4-4"></path>
+            <path d="m2 11 8.5-8.5a2.12 2.12 0 0 1 3 0L22 11"></path>
+          </svg>
+          CLEAR
+        </button>
+        <button class="pos-action-btn pos-action-btn--receipt" id="pos-checkout-btn" style="background-color: #10b981;">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+            stroke-width="2" viewbox="0 0 24 24">
+            <path d="M5 12l5 5L20 7"></path>
+          </svg>
+          CHECK OUT
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

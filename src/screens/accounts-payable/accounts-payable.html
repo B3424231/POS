@@ -1,0 +1,280 @@
+<div class="view-panel hidden" id="view-accounts-payable">
+  <div class="ap-container">
+    <div class="ap-topbar">
+      <div class="ap-top-left">
+        <button class="rl-btn-blue ap-btn-list" id="ap-tab-list">APV / List view</button>
+      </div>
+      <div class="ap-top-title-wrap" style="display: flex; align-items: center; gap: 10px;">
+        <h2 class="ap-title">Accounts Payable Invoice - A/P</h2>
+        <span class="ap-view-mode-badge" id="ap-view-mode-pill" style="display: none; background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; border: 1px solid #bae6fd; text-transform: uppercase; letter-spacing: 0.05em;">View Only</span>
+      </div>
+      <div class="ap-top-right">
+        <span id="ap-account-name" style="color: white; font-weight: 700; font-size: 12px; display: block; text-align: right;"></span>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="ap-content" id="ap-content">
+      
+      <!-- Top Info Blocks -->
+      <div class="ap-info-blocks">
+        <div class="ap-block ap-block-gray">
+          <div class="ap-field">
+            <span>Apv Date:</span>
+            <input type="date" class="rl-input" id="ap-date-input" />
+          </div>
+          <div class="ap-field">
+            <span>Apv No:</span>
+            <input type="text" class="rl-input" id="ap-no-input" readonly />
+          </div>
+          <div class="ap-field">
+            <span>Doc. Status:</span>
+            <input type="text" class="rl-input" id="ap-status-input" value="Active" readonly />
+          </div>
+        </div>
+
+        <div class="ap-block ap-block-yellow">
+          <div class="ap-field">
+            <span>Purchase Receiving No.:</span>
+            <input type="text" class="rl-input" id="ap-purchase-ctrl-input" readonly />
+          </div>
+          <div class="ap-field">
+            <span>Purchase Total:</span>
+            <input type="text" class="rl-input" id="ap-purchase-total-input" readonly />
+          </div>
+          <div class="ap-field">
+            <span>Supplier:</span>
+            <input type="text" class="rl-input" id="ap-supplier-input" readonly />
+          </div>
+        </div>
+
+        <div class="ap-block-new" style="display: flex; gap: 8px;">
+          <button class="rl-btn-white admin-only-feature" id="ap-reset-btn" style="height: 36px; padding: 0 12px; font-weight: 500;"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px; margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> New Record</button>
+          <button class="rl-btn-blue admin-only-feature" id="ap-new-btn" style="background:#16a34a; border-color:#16a34a; height: 36px; padding: 0 12px; font-weight: 500;"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px; margin-right:4px;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Save APV</button>
+        </div>
+
+        <div class="ap-block ap-block-yellow ap-payee-block">
+          <div class="ap-field-col">
+            <span class="ap-bold-label">Payee Name</span>
+            <input type="text" class="rl-input" id="ap-payee-name-input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split Area -->
+      <div class="ap-split-area">
+        <!-- Left Side: Step 2 -->
+        <div class="ap-left-panel">
+          <div class="ap-step-header">
+            <div class="ap-step-header-info">
+              <span class="ap-step-badge ap-step-badge--purple">Step 2</span>
+              <div>
+                <span class="ap-step-main-text">Input Payable Amount Details</span>
+                <span class="ap-step-sub-text">Payment Schedule & Voucher Distribution</span>
+              </div>
+            </div>
+          </div>
+          <div class="ap-table-wrap">
+            <table class="ap-modern-table ap-step2-table">
+              <thead>
+                <tr>
+                  <th style="width: 70px; text-align: center;">Ref. No.</th>
+                  <th style="width: 110px; text-align: left;">Date</th>
+                  <th style="width: 130px; text-align: left;">Payment Method</th>
+                  <th style="text-align: left;">Description</th>
+                  <th style="width: 110px; text-align: right;">Amount</th>
+                  <th style="width: 120px; text-align: left;">Ref. / Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="ap-step2-tbody">
+                <tr>
+                  <td colspan="6" class="ap-empty-td">
+                    <div class="ap-empty-content">
+                      <div class="ap-empty-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75">
+                          <path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <p class="ap-empty-heading">No Purchase Selected</p>
+                      <p class="ap-empty-subheading">Select and bind an unpaid purchase from Step 1 to populate payment details.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ap-left-bottom">
+            <div class="ap-notes">
+              <span class="ap-label">Notes / Remarks</span>
+              <textarea class="rl-input" id="ap-notes-input" placeholder="Notes or remarks for this voucher..."></textarea>
+            </div>
+            <div class="ap-totals">
+              <div class="ap-total-field">
+                <input type="text" class="rl-input" id="ap-total-input" readonly />
+                <span>Total:</span>
+              </div>
+              <div class="ap-total-field">
+                <input type="text" class="rl-input" id="ap-netdue-input" readonly />
+                <span class="rl-text-red">Net Due</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Step 1 -->
+        <div class="ap-right-panel">
+          <div class="ap-step-header">
+            <div class="ap-step-header-info">
+              <span class="ap-step-badge">Step 1</span>
+              <div>
+                <span class="ap-step-main-text">Select Purchase Receiving No.</span>
+                <span class="ap-step-sub-text">Unpaid Purchases Register</span>
+              </div>
+            </div>
+            <div class="ap-step-kpis">
+              <div class="ap-kpi-chip ap-kpi-chip--blue">
+                <span class="ap-kpi-label">Count:</span>
+                <strong id="ap-kpi-unpaid-count">0</strong>
+              </div>
+              <div class="ap-kpi-chip ap-kpi-chip--red">
+                <span class="ap-kpi-label">Total Due:</span>
+                <strong id="ap-kpi-unpaid-total">₱ 0.00</strong>
+              </div>
+            </div>
+          </div>
+          <div class="ap-table-wrap">
+            <table class="ap-modern-table ap-unpaid-table">
+              <thead>
+                <tr>
+                  <th class="ap-th-duedate">Due Date</th>
+                  <th class="ap-th-rcvno">Receiving No.</th>
+                  <th class="ap-th-supplier">Supplier</th>
+                  <th class="ap-th-status">Status</th>
+                  <th class="ap-th-total">Purchase Total</th>
+                  <th class="ap-th-netdue">Net Due</th>
+                  <th class="ap-th-bind">Bind</th>
+                </tr>
+              </thead>
+              <tbody id="ap-unpaid-tbody">
+                <tr>
+                  <td colspan="7" class="ap-empty-td">
+                    <div class="ap-empty-content">
+                      <div class="ap-empty-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75">
+                          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <p class="ap-empty-heading">No Unpaid Purchases</p>
+                      <p class="ap-empty-subheading">All receiving purchase orders have been settled, or no pending records exist.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot id="ap-unpaid-tfoot">
+                <tr>
+                  <td colspan="4" class="ap-tfoot-label">Grand Total Unpaid:</td>
+                  <td id="ap-unpaid-foot-total" class="ap-tfoot-total">₱ 0.00</td>
+                  <td id="ap-unpaid-foot-netdue" class="ap-tfoot-netdue">₱ 0.00</td>
+                  <td class="ap-tfoot-action"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Subviews for APV List view -->
+    <div class="ap-subviews">
+      <div class="ap-subview" id="ap-subview-list">
+        <div class="al-container">
+          <div class="al-topbar">
+            <button class="rl-btn-blue al-btn-back" id="ap-btn-list-back">
+              <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px; margin-right:4px;"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg> Back
+            </button>
+            <div class="al-top-center"></div>
+            <button class="rl-btn-white al-btn-print" id="ap-btn-print">
+              <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px; margin-right:4px;"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> Print
+            </button>
+          </div>
+          
+          <div class="al-filters">
+            <div class="al-filter-item">
+              <span class="al-label">Payee Name</span>
+              <input type="text" class="rl-input al-input-payee" id="ap-filter-payee" placeholder="Payee" />
+            </div>
+            <div class="al-filter-item al-align-center">
+              <span class="al-label">Paid</span>
+              <input type="checkbox" id="ap-filter-paid" />
+            </div>
+            <div class="rep-date-range-wrap">
+              <div class="rep-input-wrap rep-date-input" style="border: none; margin: 0; background: transparent; flex: 1;">
+                <input id="ap-filter-from" style="border: none; padding: 0 12px; height: 100%; outline: none; background: transparent; width: 100%;" type="date" />
+              </div>
+              <span class="rep-range-separator" style="padding: 0 8px; color: #64748b;">-</span>
+              <div class="rep-input-wrap rep-date-input" style="border: none; margin: 0; background: transparent; flex: 1;">
+                <input id="ap-filter-until" style="border: none; padding: 0 12px; height: 100%; outline: none; background: transparent; width: 100%;" type="date" />
+              </div>
+            </div>
+            <div class="al-action-group" style="display: flex; gap: 8px;">
+              <button class="rl-btn-blue al-btn-find" id="ap-btn-find" type="button" style="padding: 4px 12px; height: 32px; font-weight: 600;">Filter</button>
+              <button class="rl-btn-white al-btn-cancel" id="ap-btn-cancel" type="button" style="padding: 4px 12px; height: 32px;">Reset</button>
+            </div>
+          </div>
+
+          <div class="al-table-container">
+            <table class="rl-table">
+              <thead>
+                <tr>
+                  <th>Created</th>
+                  <th>
+                    <div class="rl-th-flex">
+                      <div class="rl-sort-arrows"><span class="rl-arrow-up">↑</span><span class="rl-arrow-down">↓</span></div>
+                      Date
+                    </div>
+                  </th>
+                  <th>
+                    <div class="rl-th-flex">
+                      <div class="rl-sort-arrows"><span class="rl-arrow-up">↑</span><span class="rl-arrow-down">↓</span></div>
+                      Receiving No.
+                    </div>
+                  </th>
+                  <th>Payee</th>
+                  <th>Payment<br>Method</th>
+                  <th>Description</th>
+                  <th>Payment<br>Total</th>
+                  <th>Netdue</th>
+                  <th>Paid</th>
+                  <th>Notes / Remarks</th>
+                  <th>Document<br>Status</th>
+                  <th>Purchase<br>Receiving No.</th>
+                  <th>Purchase<br>Total</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ap-list-tbody">
+                <tr>
+                  <td colspan="14" class="al-no-result">No Result Found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Totals positioned as in image -->
+          <div class="al-totals-row" style="display: flex; align-items: center; justify-content: flex-end; gap: 20px; padding: 10px 20px; background: #ffffff; border-top: 1px solid #cbd5e1;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="al-total-label" style="color: #15803d;">Total APV Payments:</span>
+              <input type="text" class="rl-input al-input-total" id="ap-list-total-payment" readonly style="width: 130px; font-weight: 700; color: #15803d;" />
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="al-total-label" style="color: #b91c1c;">Total Outstanding Balance:</span>
+              <input type="text" class="rl-input al-input-total" id="ap-list-total-netdue" readonly style="width: 130px; font-weight: 700; color: #b91c1c;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

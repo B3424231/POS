@@ -1,0 +1,405 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Cashier Shifts & Drawer Management Styles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+#view-shifts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#view-shifts > .panel {
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Active Cashier Shift Banner Card (Rock-solid sizing & button preservation)
+   ───────────────────────────────────────────────────────────────────────────── */
+.active-shift-banner {
+  background: var(--color-card-bg, #ffffff) !important;
+  border: 1px solid var(--color-border, #e2e8f0) !important;
+  border-left: 4px solid #0284c7 !important;
+  border-radius: var(--border-radius-lg, 12px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  margin-bottom: 20px !important;
+  flex-shrink: 0 !important; /* Critical: Never allow flex column to squash this card */
+  flex-grow: 0 !important;
+  overflow: visible !important; /* Prevent button cutting */
+}
+
+.shift-banner-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.shift-banner-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shift-banner-header-left h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.shift-banner-time {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.shift-banner-body {
+  padding: 16px 20px 20px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  flex: none !important; /* Never let panel-body flex-shrink or force min-height: 0 */
+  min-height: auto !important;
+  overflow: visible !important;
+}
+
+.shift-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.shift-kpi-card {
+  padding: 12px 14px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.shift-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.shift-kpi-value {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shift-kpi-card--neutral {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.shift-kpi-card--neutral .shift-kpi-label {
+  color: #64748b;
+}
+.shift-kpi-card--neutral .shift-kpi-value {
+  color: #0f172a;
+}
+
+.shift-kpi-card--success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+.shift-kpi-card--success .shift-kpi-label {
+  color: #16a34a;
+}
+.shift-kpi-card--success .shift-kpi-value {
+  color: #16a34a;
+}
+
+.shift-kpi-card--info {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+}
+.shift-kpi-card--info .shift-kpi-label {
+  color: #0284c7;
+}
+.shift-kpi-card--info .shift-kpi-value {
+  color: #0284c7;
+}
+
+.shift-kpi-card--warning {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+.shift-kpi-card--warning .shift-kpi-label {
+  color: #ea580c;
+}
+.shift-kpi-card--warning .shift-kpi-value {
+  color: #ea580c;
+}
+
+.shift-kpi-card--highlight {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+}
+.shift-kpi-card--highlight .shift-kpi-label {
+  color: #4338ca;
+}
+.shift-kpi-card--highlight .shift-kpi-value {
+  color: #1e40af;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Action Footer */
+.shift-banner-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  padding-bottom: 2px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 13px;
+  color: #64748b;
+  box-sizing: border-box;
+}
+
+.shift-banner-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shift-banner-footer-left strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.shift-banner-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Dedicated Action Buttons */
+.shift-action-btn {
+  height: 34px !important;
+  padding: 0 13px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  box-sizing: border-box !important;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.shift-action-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.shift-action-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.shift-action-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.shift-action-btn:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.shift-action-btn--payin {
+  background-color: #f0fdf4 !important;
+  color: #16a34a !important;
+  border: 1px solid #bbf7d0 !important;
+}
+.shift-action-btn--payin:hover:not(:disabled) {
+  background-color: #dcfce7 !important;
+  border-color: #86efac !important;
+  color: #15803d !important;
+}
+
+.shift-action-btn--payout {
+  background-color: #fff7ed !important;
+  color: #ea580c !important;
+  border: 1px solid #fed7aa !important;
+}
+.shift-action-btn--payout:hover:not(:disabled) {
+  background-color: #ffedd5 !important;
+  border-color: #fdba74 !important;
+  color: #c2410c !important;
+}
+
+.shift-action-btn--xreading {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+  border: 1px solid #bfdbfe !important;
+}
+.shift-action-btn--xreading:hover:not(:disabled) {
+  background-color: #dbeafe !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+
+.shift-action-btn--close {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  border: 1px solid #b91c1c !important;
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.22) !important;
+}
+.shift-action-btn--close:hover:not(:disabled) {
+  background-color: #b91c1c !important;
+  box-shadow: 0 3px 6px rgba(220, 38, 38, 0.32) !important;
+}
+
+.active-shift-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.active-shift-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.shift-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 1200px) {
+  .shift-kpis-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.shift-metric-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--border-radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shift-metric-item--highlight {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.shift-metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.shift-metric-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.shift-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.shift-status-badge--open {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.shift-status-badge--closed {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.shift-variance-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.shift-variance-exact {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.shift-variance-over {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.shift-variance-short {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Cash Drawer Float History Badges & Toolbar Styles
+   ───────────────────────────────────────────────────────────────────────────── */
+.drawer-float-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.drawer-float-type-badge--payin {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.drawer-float-type-badge--payout {
+  background-color: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+

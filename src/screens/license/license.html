@@ -1,0 +1,57 @@
+<main class="license-screen hidden" id="license-screen">
+  <section class="license-card" aria-labelledby="license-title">
+    <div class="license-brand">
+      <img alt="" data-app-logo />
+      <div>
+        <strong>Primeah Range Construction Supplies</strong>
+        <span>POS &amp; Inventory System</span>
+      </div>
+    </div>
+
+    <div class="license-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        <circle cx="12" cy="16" r="1"></circle>
+      </svg>
+    </div>
+
+    <div class="license-copy">
+      <span class="license-eyebrow">OFFLINE ACTIVATION</span>
+      <h1 id="license-title">License required</h1>
+      <p id="license-message">
+        This computer needs a signed license before the POS can be used.
+      </p>
+    </div>
+
+    <div class="license-device">
+      <div>
+        <span>Computer</span>
+        <strong id="license-computer-name">—</strong>
+      </div>
+      <div>
+        <span>Device code</span>
+        <strong id="license-device-label">—</strong>
+      </div>
+    </div>
+
+    <label class="license-request-label" for="license-request-code">Device request code</label>
+    <textarea id="license-request-code" readonly spellcheck="false"></textarea>
+
+    <p class="license-help">
+      Send this request code to your authorized software provider. They will return a
+      license file made specifically for this computer.
+    </p>
+
+    <div class="license-feedback hidden" id="license-feedback" role="status" aria-live="polite"></div>
+
+    <div class="license-actions">
+      <button class="license-btn license-btn--secondary" id="license-copy-request-btn" type="button">
+        Copy Request Code
+      </button>
+      <button class="license-btn license-btn--primary" id="license-import-btn" type="button">
+        Import License
+      </button>
+    </div>
+  </section>
+</main>
